@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HS Apps">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d5c2a">
+<title>হুজাইফা মোবাইল অ্যাপস - মুমতাহীন বিল-2026</title>
+<style>
+  :root {
+    --green: #1a7a3c;
+    --green2: #25a352;
+    --green3: #e8f5ee;
+    --red: #c0392b;
+    --gold: #c8940a;
+    --dark: #1a1a2e;
+    --gray: #6c757d;
+    --light: #f4f9f6;
+    --shadow: 0 2px 12px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bot: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, 'Hind Siliguri', 'Noto Sans Bengali', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    /* iOS momentum scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d5c2a 0%, #1a7a3c 60%, #25a352 100%);
+    color: white;
+    padding: calc(12px + var(--safe-top)) 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+  }
+  .logo {
+    width: 50px; height: 50px; flex-shrink: 0;
+    background: linear-gradient(145deg, #fff 0%, #d4f0e0 100%);
+    border-radius: 11px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    position: relative; overflow: hidden;
+  }
+  .logo::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+  }
+  .logo-hs {
+    font-size: 21px; font-weight: 900; line-height: 1;
+    color: #0d5c2a;
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -1px;
+  }
+  .logo-sub {
+    font-size: 8px; font-weight: 700; color: #25a352;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-family: -apple-system, Arial, sans-serif; margin-top: 1px;
+  }
+  .header-text { flex: 1; }
+  .header h1 { font-size: 15px; font-weight: 700; }
+  .header p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+  /* STATS */
+  .stats-bar {
+    display: flex; gap: 8px; padding: 10px 12px;
+    background: white; border-bottom: 1px solid #e0e0e0;
+  }
+  .stat-box { flex: 1; background: var(--green3); border-radius: 8px; padding: 6px 4px; text-align: center; }
+  .stat-box .num { font-size: 20px; font-weight: 800; color: var(--green); }
+  .stat-box .lbl { font-size: 10px; color: var(--gray); }
+
+  /* SECTION */
+  .section {
+    background: white; margin: 10px 10px 0;
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px;
+  }
+  .section-title {
+    font-size: 12px; font-weight: 700; color: var(--green);
+    text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 2px solid var(--green3);
+    padding-bottom: 6px; margin-bottom: 12px;
+  }
+
+  /* INPUTS — iOS requires explicit font-size ≥16px to avoid auto-zoom */
+  input, textarea, select {
+    font-size: 16px !important;
+    font-family: -apple-system, 'Hind Siliguri', Arial, sans-serif;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 10px;
+  }
+  .code-input {
+    flex: 1; border: 2px solid #c8e6d4;
+    padding: 12px 16px; font-size: 22px !important; font-weight: 700;
+    color: var(--dark); outline: none; text-align: center; letter-spacing: 2px;
+    width: 100%;
+    /* iOS number input fix */
+    -moz-appearance: textfield;
+  }
+  .code-input::-webkit-outer-spin-button,
+  .code-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .code-input:focus { border-color: var(--green2); }
+
+  .search-row { display: flex; gap: 8px; align-items: center; }
+  .btn-search {
+    background: var(--green); color: white; border: none;
+    border-radius: 10px; padding: 12px 18px; font-size: 18px; cursor: pointer;
+    -webkit-appearance: none; flex-shrink: 0;
+    min-height: 50px; min-width: 50px;
+  }
+  .btn-search:active { opacity: 0.7; }
+
+  .err-msg { color: var(--red); font-size: 13px; margin-top: 6px; text-align: center; }
+
+  /* REVERSE SEARCH */
+  .reverse-search-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  .reverse-input {
+    flex: 1; border: 2px solid #fde8c8;
+    padding: 10px 14px; font-size: 18px !important; font-weight: 700;
+    color: var(--dark); outline: none; text-align: center; letter-spacing: 2px;
+    -webkit-appearance: none;
+  }
+  .reverse-input:focus { border-color: var(--gold); }
+  .btn-reverse {
+    background: var(--gold); color: white; border: none;
+    border-radius: 10px; padding: 10px 16px; font-size: 16px; cursor: pointer;
+    -webkit-appearance: none; flex-shrink: 0; min-height: 46px;
+  }
+  .btn-reverse:active { opacity: 0.7; }
+  .reverse-result {
+    display: none; margin-top: 8px; background: #fff8e1;
+    border-radius: 10px; padding: 10px 14px; font-size: 14px;
+    color: #7a5a00; border-left: 4px solid var(--gold);
+  }
+  .reverse-result.show { display: block; }
+
+  /* RESULT BOX */
+  .result-box {
+    display: none; margin-top: 12px; background: var(--green3);
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .result-box.show { display: block; }
+  .result-label { font-size: 11px; color: var(--gray); margin-bottom: 4px; }
+  .result-number {
+    font-size: 36px; font-weight: 800; color: var(--green);
+    letter-spacing: 4px; cursor: pointer; user-select: all;
+    /* iOS tap highlight */
+    -webkit-user-select: all;
+  }
+  .tap-hint { font-size: 11px; color: var(--gray); margin-top: 3px; }
+
+  /* PREV COMMENTS */
+  .prev-comment-block {
+    margin-top: 8px; background: white; border-radius: 8px;
+    padding: 8px; text-align: left; display: none;
+  }
+  .prev-comment-block.show { display: block; }
+  .prev-entry { padding: 6px 0; border-bottom: 1px solid #e8f5ee; font-size: 12px; }
+  .prev-entry:last-child { border-bottom: none; }
+  .prev-entry-meta { font-size: 11px; color: #888; }
+  .prev-entry-cmnt { color: #333; margin-top: 2px; }
+  .entry-edit-del { display: flex; gap: 6px; margin-top: 4px; }
+  .btn-tiny {
+    font-size: 12px; padding: 5px 10px; border: none;
+    border-radius: 6px; cursor: pointer; -webkit-appearance: none;
+    min-height: 30px;
+  }
+  .btn-tiny-edit { background: #e3f2fd; color: #1565c0; }
+  .btn-tiny-del { background: #fde8e8; color: var(--red); }
+  .btn-tiny:active { opacity: 0.7; }
+
+  .dial-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-call {
+    flex: 1; background: #27ae60; color: white; border: none;
+    border-radius: 10px; padding: 16px; font-size: 17px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 6px; -webkit-appearance: none;
+    min-height: 54px;
+    /* iOS active state */
+    transition: opacity 0.1s;
+  }
+  .btn-call:active { opacity: 0.75; }
+
+  /* MANUAL INPUT */
+  .manual-label { font-size: 12px; color: var(--gray); margin-bottom: 6px; }
+  .manual-input {
+    width: 100%; border: 2px solid #c8e6d4; padding: 12px 16px;
+    font-size: 26px !important; font-weight: 700; color: var(--dark);
+    outline: none; text-align: center; letter-spacing: 3px;
+    -webkit-appearance: none;
+  }
+  .manual-input:focus { border-color: var(--gold); }
+  .btn-manual-call {
+    width: 100%; margin-top: 8px; background: var(--gold); color: white;
+    border: none; border-radius: 10px; padding: 15px; font-size: 17px;
+    font-weight: 700; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 6px; -webkit-appearance: none;
+    min-height: 54px; transition: opacity 0.1s;
+  }
+  .btn-manual-call:active { opacity: 0.75; }
+
+  /* COMMENT AREA */
+  .comment-area { display: none; margin-top: 12px; }
+  .comment-area.show { display: block; }
+  .dropdown-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .preset-btn {
+    background: var(--green3); border: 1px solid #a8d5b8;
+    border-radius: 16px; padding: 7px 12px;
+    font-size: 13px; cursor: pointer; color: var(--green);
+    -webkit-appearance: none; min-height: 34px;
+    transition: background 0.15s;
+  }
+  .preset-btn:active { background: #b8ddc9; }
+  .comment-box {
+    width: 100%; border: 2px solid #c8e6d4; border-radius: 10px;
+    padding: 10px 12px; font-size: 16px !important; font-family: inherit;
+    resize: none; outline: none; min-height: 80px;
+    -webkit-appearance: none;
+  }
+  .comment-box:focus { border-color: var(--green2); }
+  .comment-btns { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-save {
+    flex: 1; background: var(--green); color: white; border: none;
+    border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700;
+    cursor: pointer; -webkit-appearance: none; min-height: 44px;
+    transition: opacity 0.1s;
+  }
+  .btn-save:active { opacity: 0.75; }
+  .btn-skip {
+    background: #e0e0e0; color: #555; border: none; border-radius: 8px;
+    padding: 12px 16px; font-size: 14px; cursor: pointer;
+    -webkit-appearance: none; min-height: 44px;
+  }
+  .btn-skip:active { opacity: 0.75; }
+
+  /* LOG SEARCH */
+  .log-search-box {
+    background: var(--green3); border-radius: 10px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .log-search-row { display: flex; gap: 6px; margin-bottom: 6px; }
+  .search-log-input {
+    flex: 1; border: 2px solid #c8e6d4; border-radius: 8px;
+    padding: 9px 12px; font-size: 16px !important; outline: none;
+    background: white; -webkit-appearance: none;
+  }
+  .btn-sm {
+    background: var(--green); color: white; border: none;
+    border-radius: 8px; padding: 9px 12px; font-size: 14px; cursor: pointer;
+    -webkit-appearance: none; min-height: 42px; flex-shrink: 0;
+    transition: opacity 0.1s;
+  }
+  .btn-sm:active { opacity: 0.7; }
+  .comment-filter-select {
+    width: 100%; border: 2px solid #c8e6d4; border-radius: 8px;
+    padding: 9px 10px; font-size: 16px !important; outline: none;
+    background: white; font-family: inherit;
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%236c757d'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .comment-filter-text {
+    width: 100%; border: 2px solid #c8e6d4; border-radius: 8px;
+    padding: 9px 10px; font-size: 16px !important; outline: none;
+    margin-top: 6px; -webkit-appearance: none; background: white;
+  }
+  .comment-filter-text:focus { border-color: var(--green2); }
+
+  /* LOG LIST */
+  .log-list { max-height: 350px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .log-item {
+    background: var(--green3); border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 6px;
+    border-left: 4px solid var(--green2);
+  }
+  .log-item-top { display: flex; align-items: flex-start; justify-content: space-between; }
+  .log-num {
+    font-size: 20px; font-weight: 800; color: var(--green);
+    letter-spacing: 2px; cursor: pointer; min-height: 44px;
+    display: flex; align-items: center;
+  }
+  .log-code { font-size: 12px; color: #555; font-weight: 600; }
+  .log-meta { font-size: 11px; color: var(--gray); margin-top: 2px; }
+  .log-cmnt { font-size: 12px; color: #444; margin-top: 4px; font-style: italic; }
+  .log-entry-btns { display: flex; gap: 4px; flex-shrink: 0; padding-top: 2px; }
+
+  /* MODALS */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); z-index: 1000;
+    align-items: center; justify-content: center;
+    /* iOS fix: use padding for safe area */
+    padding: var(--safe-top) 0 var(--safe-bot);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: white; border-radius: 16px; padding: 24px; margin: 20px;
+    width: 100%; max-width: 360px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-size: 16px; color: var(--red); margin-bottom: 14px; }
+  .modal p { font-size: 13px; color: #555; margin-bottom: 14px; }
+  .chk-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+  .chk-row input[type=checkbox] {
+    width: 22px; height: 22px; accent-color: var(--red);
+    flex-shrink: 0; cursor: pointer;
+  }
+  .chk-row label { font-size: 14px; cursor: pointer; }
+  .modal-btns { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-del-confirm {
+    flex: 1; background: var(--red); color: white; border: none;
+    border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 700;
+    cursor: pointer; -webkit-appearance: none; min-height: 50px;
+  }
+  .btn-del-confirm:active { opacity: 0.75; }
+  .btn-cancel-modal {
+    background: #e0e0e0; color: #444; border: none; border-radius: 10px;
+    padding: 14px 18px; font-size: 15px; cursor: pointer;
+    -webkit-appearance: none; min-height: 50px;
+  }
+  .btn-cancel-modal:active { opacity: 0.75; }
+  .edit-modal-box {
+    background: white; border-radius: 16px; padding: 20px; margin: 20px;
+    width: 100%; max-width: 360px;
+  }
+  .edit-modal-box h3 { font-size: 15px; color: var(--green); margin-bottom: 12px; }
+  .edit-comment-box {
+    width: 100%; border: 2px solid #c8e6d4; border-radius: 8px;
+    padding: 10px; font-size: 16px !important; font-family: inherit;
+    resize: none; outline: none; min-height: 90px; -webkit-appearance: none;
+  }
+  .edit-preset-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: calc(80px + var(--safe-bot));
+    left: 50%; transform: translateX(-50%);
+    background: rgba(30,30,30,0.92); color: white; padding: 12px 24px;
+    border-radius: 22px; font-size: 14px; opacity: 0;
+    transition: opacity 0.3s; pointer-events: none; z-index: 2000;
+    white-space: nowrap; backdrop-filter: blur(4px);
+  }
+  .toast.show { opacity: 1; }
+
+  .bottom-pad { height: calc(24px + var(--safe-bot)); }
+  .btn-delete-all {
+    width: 100%; background: var(--red); color: white; border: none;
+    border-radius: 10px; padding: 15px; font-size: 16px; font-weight: 700;
+    cursor: pointer; -webkit-appearance: none; min-height: 52px;
+    transition: opacity 0.1s;
+  }
+  .btn-delete-all:active { opacity: 0.75; }
+  .no-data { text-align: center; color: var(--gray); font-size: 13px; padding: 20px; }
+  .divider { margin: 12px 0; border-top: 1px dashed #c8e6d4; }
+
+  /* iOS PWA: hide scrollbar but keep scroll */
+  ::-webkit-scrollbar { width: 0; background: transparent; }
+  
+  /* Duration input */
+  .duration-input {
+    flex: 1; border: 2px solid #c8e6d4; border-radius: 10px;
+    padding: 10px; font-size: 18px !important; text-align: center;
+    outline: none; -webkit-appearance: none;
+    -moz-appearance: textfield;
+  }
+  .duration-input::-webkit-outer-spin-button,
+  .duration-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<!-- In-App Browser Warning -->
+<div class="safari-warning" id="safariBanner">
+  <b>⚠️ সতর্কতা!</b><br>
+  আপনি WhatsApp/Telegram-এর ভেতরের browser-এ আছেন।<br>
+  এখান থেকে <b>কল হবে না।</b><br>
+  নিচের বাটনে ট্যাপ করে <b>Safari-তে খুলুন:</b><br>
+  <a class="open-safari-btn" id="openSafariBtn" href="#">🌐 Safari-তে খুলুন</a>
+</div>
+<div class="header">
+  <div class="logo">
+    <div class="logo-hs">HS</div>
+    <div class="logo-sub">Apps</div>
+  </div>
+  <div class="header-text">
+    <h1>হুজাইফা মোবাইল অ্যাপস</h1>
+    <p>মুমতাহীন বিল-2026</p>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-box"><div class="num" id="todayCount">0</div><div class="lbl">আজকের কল</div></div>
+  <div class="stat-box"><div class="num" id="totalCount">0</div><div class="lbl">মোট কল</div></div>
+  <div class="stat-box"><div class="num" id="totalMinutes">0</div><div class="lbl">মোট মিনিট</div></div>
+</div>
+
+<!-- 1: Code Search -->
+<div class="section">
+  <div class="section-title">📋 কোড দিয়ে সার্চ করুন</div>
+  <div class="search-row">
+    <input type="text" inputmode="numeric" pattern="[0-9]*" class="code-input" id="codeInput" placeholder="কোড লিখুন..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="btn-search" onclick="searchByCode()">🔍</button>
+  </div>
+  <div class="err-msg" id="codeErrMsg" style="display:none;"></div>
+  <div class="result-box" id="resultBox">
+    <div class="result-label">📱 মোবাইল নাম্বার</div>
+    <div class="result-number" id="resultNumber" onclick="callCurrentNumber()">-</div>
+    <div class="tap-hint">👆 একবার ট্যাপ = কল করুন</div>
+    <div class="prev-comment-block" id="prevCommentBlock"></div>
+    <div class="dial-btns">
+      <button class="btn-call" onclick="callCurrentNumber()">📞 কল করুন</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div style="font-size:12px;color:var(--gray);margin-bottom:6px;">🔄 মোবাইল নম্বর দিয়ে কোড খুঁজুন:</div>
+  <div class="reverse-search-row">
+    <input type="text" inputmode="tel" class="reverse-input" id="reverseInput" placeholder="01XXXXXXXXX" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="btn-reverse" onclick="reverseSearch()">🔍</button>
+  </div>
+  <div class="reverse-result" id="reverseResult"></div>
+</div>
+
+<!-- 2: Manual -->
+<div class="section">
+  <div class="section-title">✏️ সরাসরি নাম্বার লিখুন</div>
+  <div class="manual-label">মোবাইল নাম্বার লিখুন:</div>
+  <input type="text" inputmode="tel" class="manual-input" id="manualInput" placeholder="01XXXXXXXXX" autocomplete="tel" autocorrect="off" spellcheck="false">
+  <button class="btn-manual-call" onclick="callManual()">📞 কল করুন</button>
+  <div class="comment-area" id="commentArea">
+    <div style="font-size:13px;color:var(--green);font-weight:700;margin:10px 0 6px;">💬 মন্তব্য লিখুন:</div>
+    <div class="dropdown-presets" id="commentPresets"></div>
+    <textarea class="comment-box" id="commentBox" placeholder="মন্তব্য লিখুন বা উপরে বাটনে ক্লিক করুন..." autocorrect="off"></textarea>
+    <div style="font-size:11px;color:var(--gray);margin:4px 0 6px;">কল সময়: <span id="callTimeLabel"></span></div>
+    <div class="comment-btns">
+      <button class="btn-save" onclick="saveComment()">💾 সেভ করুন</button>
+      <button class="btn-skip" onclick="skipComment()">⏭ বাদ দিন</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3: Duration -->
+<div class="section">
+  <div class="section-title">⏱ কথার সময় যোগ করুন (মিনিট)</div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <input type="text" inputmode="decimal" class="duration-input" id="durationInput" placeholder="মিনিট" autocomplete="off">
+    <button class="btn-sm" onclick="addDuration()" style="padding:10px 16px;font-size:14px;min-height:46px;">যোগ করুন</button>
+  </div>
+</div>
+
+<!-- 4: Call Log -->
+<div class="section">
+  <div class="section-title">📊 কল লগ ও ইতিহাস</div>
+  <div class="log-search-box">
+    <div class="log-search-row">
+      <input type="text" inputmode="tel" class="search-log-input" id="searchLogInput" placeholder="নাম্বার বা কোড লিখুন..." autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="btn-sm" onclick="searchLog()">🔍</button>
+      <button class="btn-sm" style="background:var(--gray);" onclick="clearLogSearch()">✕</button>
+    </div>
+    <div style="font-size:11px;color:var(--gray);margin:6px 0 4px;">💬 মন্তব্য দিয়ে ফিল্টার:</div>
+    <select class="comment-filter-select" id="commentFilterSelect" onchange="onCommentFilterSelect()">
+      <option value="">-- মন্তব্য ড্রপডাউন --</option>
+    </select>
+    <input type="text" class="comment-filter-text" id="commentFilterText" placeholder="অথবা মন্তব্য টাইপ করুন..." autocomplete="off" autocorrect="off" oninput="searchLog()">
+  </div>
+  <div class="log-list" id="logList"><div class="no-data">এখনও কোনো কল নেই</div></div>
+</div>
+
+<!-- 5: Delete -->
+<div class="section">
+  <div class="section-title">🗑 ডেটা মুছুন</div>
+  <button class="btn-delete-all" onclick="showDeleteModal()">সব ডেটা মুছুন</button>
+</div>
+
+<!-- 6: iOS Install Guide -->
+<div class="section">
+  <div class="section-title">📱 ইনস্টল ও শেয়ার নির্দেশিকা</div>
+  <div style="font-size:13px;color:#444;line-height:1.9;">
+    <b>🍎 আইফোনে হোম স্ক্রিনে যোগ করুন:</b><br>
+    ১. Safari-তে ফাইলটি খুলুন<br>
+    ২. নিচে Share বাটন (⬆️) ট্যাপ করুন<br>
+    ৩. "Add to Home Screen" বেছে নিন<br>
+    ৪. "Add" ট্যাপ করুন — অ্যাপের মতো কাজ করবে<br><br>
+    <b>🤖 Android-এ যোগ করুন:</b><br>
+    ১. Chrome-এ খুলুন<br>
+    ২. মেনু (⋮) → "Add to Home Screen"<br><br>
+    <b>📤 অন্যকে পাঠান:</b><br>
+    HTML ফাইলটি WhatsApp/Telegram দিয়ে পাঠান।<br>
+    প্রতিটি মোবাইলে ডেটা আলাদা থাকবে।
+  </div>
+</div>
+<div class="bottom-pad"></div>
+
+<!-- Delete Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h3>⚠️ ডেটা মুছুন</h3>
+    <p>আপনি কী মুছতে চান?</p>
+    <div class="chk-row"><input type="checkbox" id="delNumbers" checked><label for="delNumbers">কল লগ (নাম্বার ও তারিখ)</label></div>
+    <div class="chk-row"><input type="checkbox" id="delComments" checked><label for="delComments">মন্তব্য সমূহ</label></div>
+    <div class="chk-row"><input type="checkbox" id="delStats" checked><label for="delStats">পরিসংখ্যান</label></div>
+    <div class="modal-btns">
+      <button class="btn-cancel-modal" onclick="closeDeleteModal()">বাতিল</button>
+      <button class="btn-del-confirm" onclick="confirmDelete()">মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="edit-modal-box">
+    <h3>✏️ মন্তব্য সম্পাদনা</h3>
+    <div class="edit-preset-row" id="editPresetRow"></div>
+    <textarea class="edit-comment-box" id="editCommentBox" placeholder="মন্তব্য লিখুন..." autocorrect="off"></textarea>
+    <div class="modal-btns" style="margin-top:12px;">
+      <button class="btn-cancel-modal" onclick="closeEditModal()">বাতিল</button>
+      <button class="btn-save" style="flex:1;" onclick="saveEditComment()">💾 সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const phoneBook = {"68": "01721588798", "72": "01718923955", "83": "01920713140", "194": "01710810218", "385": "01864116694", "399": "01818957488", "409": "01787723205", "469": "01818624347", "633": "01913249475", "666": "01770030705", "901": "01912164893", "927": "01628632470", "985": "01817105996", "1039": "01714709196", "1166": "01720401772", "1183": "01729903909", "1190": "01775662296", "1255": "01924696365", "1296": "01550510012", "1427": "01818360470", "1489": "01818310826", "1571": "01734473947", "1574": "01710698714", "1725": "01712418113", "1804": "01621190911", "1874": "01918601546", "1948": "01580542813", "2041": "01712750526", "2055": "01912335004", "2121": "01719954999", "2161": "01916856595", "2237": "01818963177", "2239": "01726646293", "2425": "01734225465", "3323": "01714575295", "3358": "01765290732", "3416": "01925700815", "3762": "01711280355", "3812": "01889177395", "3820": "01716376843", "4904": "01728723273", "5071": "01824803965", "5091": "01623786423", "5203": "01705443653", "5218": "01924728831", "6389": "01814303823", "7455": "01751850230", "7592": "01915524853", "7595": "01712016802", "7601": "01715126334", "7939": "01717255412", "7979": "01933484421", "8099": "01711197806", "8116": "01916516613", "8254": "01714611494", "8470": "01813306755", "8662": "01914620133", "8746": "01638914179", "8772": "01715346126", "10253": "01937164592", "10279": "01679831744", "10978": "01677721157", "11135": "01828454699", "11487": "01743832899", "11677": "01911203526", "11813": "01833636293", "11908": "01934605855", "11972": "01711074010", "12000": "01715575405", "12211": "01831920593", "12292": "01710214264", "12452": "01600155458", "13118": "01968627545", "13481": "01728730689", "13780": "01608830541", "15161": "01775837776", "15412": "01914293139", "16401": "01845084868", "17465": "01967130220", "18193": "01760476671", "82": "01729691903", "314": "01818872644", "665": "01711062485", "883": "01727791364", "896": "01813102185", "900": "01813301687", "922": "01716602166", "1137": "01716912597", "1473": "01818653666", "1511": "01738803017", "1605": "01721453235", "1691": "01920105356", "1831": "01817262427", "1866": "01403110751", "1999": "01911694681", "2240": "01748203302", "2398": "01724586869", "2587": "01961781845", "3085": "01720322242", "3148": "01815414222", "3152": "01720276248", "3247": "01917512970", "3768": "01856162502", "4175": "01724918165", "4449": "01933643365", "4541": "01760749948", "4624": "01915909522", "5244": "01632413484", "5265": "01913379742", "5288": "01924214935", "5362": "01615583112", "5773": "01911353281", "5817": "01925074074", "6035": "01924043518", "6329": "01912246580", "6434": "01736367616", "6582": "01721049994", "6598": "01606592941", "6619": "01729693004", "6701": "01751192047", "6797": "01818626257", "7298": "01819385949", "7376": "01932457399", "7476": "01789800008", "7552": "01721582250", "7631": "01616328090", "8346": "01725543158", "8383": "01914972599", "8498": "01919803365", "8673": "01933928076", "8710": "01911919255", "9438": "01734665556", "9831": "01749956310", "9950": "01633306628", "10018": "01813514807", "10333": "01920828549", "10494": "01742133406", "10714": "01737611636", "10951": "01929500587", "11073": "01825071941", "11694": "01913379741", "12282": "01746134180", "12360": "01751770630", "13161": "01867272623", "13326": "01727794246", "13446": "01789444014", "13531": "01724502769", "13585": "01967223109", "13748": "01964450682", "13868": "01678636515", "13988": "01921895610", "14149": "01627618969", "14370": "01638300810", "14764": "01671811792", "15142": "01840395003", "16130": "01860521837", "17021": "01778747283", "17101": "01743428701", "17107": "01924909235", "17313": "01645492358", "50": "01911418066", "395": "01914573336", "499": "01924964739", "1143": "01737703907", "1227": "01710985392", "1434": "01811350262", "2333": "01949895748", "3132": "01963530598", "3154": "01760774753", "3357": "01710012189", "3528": "01720663938", "4172": "01723747485", "4273": "01893791129", "4371": "01914462240", "4508": "01929662700", "5653": "01916862278", "6012": "01814957796", "6117": "01707492062", "6310": "01637812557", "7083": "01921806635", "7176": "01923783828", "8195": "01926151913", "8223": "01789832011", "8587": "01915616879", "9089": "01703464484", "9679": "01918772691", "10103": "01865105858", "10151": "01944977078", "11564": "01745707548", "12162": "01882578944", "13962": "01744877940", "13994": "01814301070", "15864": "001754-858922", "16159": "01778665003", "16741": "01716556253", "18003": "01916594930", "18208": "01628931578", "21544": "01862534875", "295": "01925004471", "760": "01815282339", "779": "01949822005", "797": "01738964472", "1483": "001863-223321", "1586": "01731063998", "1614": "01733894861", "1764": "01715718994", "1976": "01741663425", "2184": "01916001288", "2326": "01967190029", "2412": "01724403234", "2415": "01922783532", "2549": "01913558586", "2770": "01728299728", "2920": "01732040242", "2997": "01917134417", "3260": "01924083393", "3889": "01743969907", "3901": "01817570581", "4197": "01755429295", "4315": "01949391305", "4673": "01724983612", "4870": "01736631674", "4870-": NaN, "4878": "01791275727", "4976": "01724739647", "5197": "01927032410", "5270": "01735774279", "5604": "01728701084", "5649": "01734630456", "6060": "01710299338", "6151": "01647250138", "6172": "01737467495", "6179": "01724334302", "6258": "01729879644", "6667": "01712746243", "6816": "01733820855", "7058": "01789272557", "7410": "01710007989", "7736": "01749994747", "7738": "01976665155", "7828": "01829216375", "8010": "01915169218", "8129": "01918377403", "8339": "01978777555", "8585": "01620551945", "8928": "01791400444", "9090": "01753420044", "9675": "01715077216", "9943": "01966963659", "10021": "01928418676", "10136": "01727832416", "10152": "01741301635", "10175": "01913258115", "10228": "01918317832", "10244": "01615407430", "10651": "01710909776", "10712": "0132082005", "10721": "01739940920", "10722": "01726880701", "11484": "01718921048", "11494": "01922580290", "11763": "01706024289", "11985": "01636813621", "12086": "01934345417", "12207": "01632792842", "12446": "01728369867", "12591": "01727185138", "12614": "01778188294", "13278": "01928203141", "14322": "01923568123", "14376": "01738642867", "14655": "01737886676", "14677": "01738947551", "14906": "01712256151", "14917": "01959630969", "14918": "01917012816", "14999": "01762013977", "15862": "01767978126", "16635": "01986337876", "7": "01767759484", "755": "01914307459", "875": "01721570869", "1555": "01875077971", "1787": "01985284412", "1875": "01920412550", "1984": "01719585307", "2149": "01687709550", "2243": "01912525778", "2358": "01734541393", "2400": "01676396483", "2447": "01724519577", "2924": "01749894960", "3266": "01712800497", "3867": "01751231547", "4339": "01747928457", "4425": "01642441861", "5111": "01917157366", "5264": "01749534041", "5365": "01915384515", "5424": "01889727294", "5957": "01742777684", "6057": "01760845242", "6230": "01966190067", "6277": "01714202668", "7138": "01745918526", "7661": "01710180513", "7811": "01726761101", "8147": "01948445692", "8412": "01843712071", "8692": "01717818649", "8702": "01625641432", "8762": "01930481664", "8857": "01812145144", "8904": "01914920310", "8966": "01811944657", "9475": "01690021235", "9640": "01748603350", "9678": "01842274327", "9805": "01971636066", "9851": "01825743246", "9954": "01911298369", "9995": "01919487692", "10023": "01920080446", "10155": "01712802112", "10400": "01822974398", "10483": "01788888049", "10699": "01681887745", "10733": "01856846215", "11356": "01770488011", "11655": "01833756759", "11814": "01909095052", "11899": "01760899131", "12080": "01738454696", "12151": "01714552451", "12230": "01916296667", "12319": "01825624332", "12478": "01881424749", "12627": "01937249962", "13283": "01947266254", "13320": "01911465215", "13602": "01990616631", "13717": "01931223020", "13763": "01950891026", "13871": "01675306989", "14119": "01747682886", "14793": "01920079835", "15102": "01753726571", "15236": "01926325473", "16189": "01762204532", "16305": "01916188047", "16422": "01923180630", "16885": "01830498100", "17119": "01731064215", "17973": "01762454113", "17975": "01754402571", "18581": "01738879867", "20665": "01759818596", "20939": "01306341283", "21786": "01732319498", "294": "01726061030", "373": "01724877051", "540": "01627431777", "988": "01710828778", "1222": "01817562904", "1543": "01707063333", "1845": "01961447310", "4040": "01721289504", "4398": "01813298984", "4669": "01767171228", "4997": "01924465476", "5624": "01710916946", "6551": "01550500191", "6553": "01629990091", "7089": "01568094975", "7843": "01716509707", "8176": "01818927190", "9456": "01686280529", "9661": "01964228515", "9933": "01845888070", "10265": "01923107731", "11337": "01734544535", "11348": "01782060857", "12180": "01308476357", "12359": "01718192021", "12973": "01813628917", "12978": "01819935791", "13626": "01917618617", "13755": "01813645323", "14137": "01732515623", "14635": "01762562850", "14654": "01939714482", "15598": "01830857041", "15882": "01815464285", "16539": "01829837352", "16957": "01728001005", "17428": "01919642952", "17591": "01840533191", "18670": "01793321238", "19544": "01819618663", "19671": "01882615207", "457": "01942467294", "1591": "01725876917", "1636": "01827759304", "2629": "01736945154", "2846": "01921552931", "3041": "01722446685", "3665": "01785549399", "3766": "01918016571", "4161": "01727454155", "4463": "01951198181", "4638": "01732124957", "6415": "01735254556", "6844": "01721423964", "7739": "01976665154", "7822": "01913065824", "8225": "01955212223", "8464": "01865083264", "8481": "01734364019", "8612": "01712191707", "9287": "01922943526", "9687": "01913610714", "10039": "01745449536", "10261": "01748551396", "11562": "01726710607", "12407": "01915603292", "12827": "01785660726", "13149": "01835505252", "13679": "01914816917", "13694": "01916872516", "14740": "01741556333", "14892": "01875102510", "16194": "01793482257", "16201": "01974771660", "16216": "01920744894", "16797": "01845510995", "17103": "01862096822", "17762": "01887011629", "20538": "01609231932", "21717": "01743742112", "21741": "01621231484", "23805": "01932917225", "715": "01718653596", "986": "01818354567", "1024": "01813013135", "1092": "01735989981", "1186": "01726920354", "1932": "01916675613", "3134": "01727367995", "3474": "01918141819", "4083": "01770621607", "4277": "01718327247", "4814": "01720380037", "6053": "01671962118", "6067": "01914321498", "6292": "01754579999", "7321": "01911338421", "7395": "01911253683", "7411": "01724313225", "7652": "01715277401", "7677": "01923527803", "8227": "01918607363", "9052": "01917925635", "11552": "01962456445", "11650": "01753144480", "11839": "01630381411", "11847": "01721022809", "12294": "01924396338", "12299": "01717191377", "12838": "01633913261", "13678": "01608812089", "14459": "01923563745", "14792": "01820210128", "14908": "01969425562", "16083": "01925549686", "16114": "01734507281", "16633": "01918172070", "17102": "01832879779", "18187": "01931707641", "23985": "01744828969", "477": "01714519330", "662": "01712852231", "830": "01714877413", "895": "01913625358", "1114": "01726145760", "2510": "019377849442", "3130": "01729516697", "3694": "01916422110", "3857": "01914261818", "3916": "01715182597", "4274": "01732705059", "5252": "01714323931", "5854": "01813127696", "6002": "01918502363", "6231": "01912033260", "6274": "01822109141", "7399": "01916155603", "7747": "01629948612", "7976": "01735482399", "8048": "01922344514", "8104": "01911309489", "8180": "01855941977", "8235": "01670247055", "8698": "01716956090", "8756": "01917958594", "9741": "01735312803", "10020": "01748179756", "10286": "01710716110", "10345": "01731681843", "10590": "01914044029", "10770": "01921191635", "11555": "01918304299", "11741": "01925495462", "11836": "01938181373", "12484": "01926518323", "13176": "01728690745", "13720": "01778980807", "14022": "01920408644", "15993": "01688471284", "18102": "01925080493", "19901": "01843459053", "26193": "01305790393", "154": "01918981482", "582": "01749340587", "1405": "01725714136", "1493": "01910935427", "1738": "01917986977", "2050": "01726744147", "2216": "01987931534", "3431": "01830706189", "3924": "01811334383", "4026": "01916336996", "4186": "01724155131", "4413": "01729513642", "5182": "01728008319", "5366": "01824162169", "5596": "01916375951", "5742": "01915136717", "6351": "01922242301", "6523": "01732682993", "6554": "01860278299", "6867": "01721296550", "7744": "01935951426", "8078": "01317080342", "8696": "01729897109", "9790": "01923651933", "10153": "01730874988", "10460": "01729453323", "10512": "01868642111", "10566": "01916881273", "10808": "01755110341", "11256": "01931580038", "11459": "01720953279", "11502": "01739317106", "11720": "01914882904", "11816": "01988622838", "11958": "01881561509", "12021": "01734631570", "12182": "01915175629", "12901": "01914430371", "13280": "01967390437", "13530": "01814082840", "13790": "01786326240", "19083": "01327347133", "637": "01986606307", "824": "01714826378", "1460": "01925664540", "1587": "01913884676", "1597": "01720542018", "1632": "01677401846", "1962": "01922000850", "2019": "01756663868", "2329": "01949301154", "3541": "01736466419", "3944": "01916524853", "3989": "01716897740", "4149": "01917850074", "5034": "01715574920", "5441": "01787186390", "5805": "01635260031", "5921": "01713579780", "7029": "01728186497", "7056": "01729178877", "7467": "01945677032", "7840": "01715785559", "9827": "01917495409", "11203": "01780363749", "12068": "01613030357", "12252": "01885785529", "12587": "01832338587", "13049": "01729758803", "13646": "01738134964", "13743": "01818510206", "13956": "01744833216", "14405": "01916169505", "16492": "01772558436", "17525": "01714879386", "17840": "01762444332", "17862": "01710564269", "18307": "01684696841", "18451": "01742997445", "20076": "01302132494", "23447": "01767949646", "55": "01916971692", "332": "01760740829", "664": "01925031047", "794": "01789429941", "909": "01710021942", "982": "01915614560", "1010": "01716198599", "1042": "01325227845", "1100": "01915971746", "1468": "01931645046", "2103": "01720170466", "2153": "01721369958", "2302": "01962474045", "2727": "01721729652", "3159": "01736772689", "3165": "01718666988", "3289": "01344086756", "3502": "01735764387", "3559": "01714980109", "3785": "01785744768", "4072": "01944765352", "4494": "01645888905", "4605": "01714635710", "4704": "01916662672", "4821": "01762651613", "5022": "01715162656", "5035": "01715417287", "5145": "01744999577", "5597": "01952034472", "5627": "01780395381", "5690": "01912069361", "5738": "01962665191", "5778": "01734420399", "5819": "01838172754", "6299": "01729875023", "6299-": NaN, "6599": "01929204113", "7469": "01721029039", "7600": "01759579470", "7805": "01818422942", "7999": "01314512466", "8082": "01919807921", "8088": "01912277532", "8201": "01717972225", "8280": "01635520656", "8281": "01751711311", "8425": "01734519663", "8629": "01710184175", "8633": "01866396721", "9080": "01716342469", "9292": "01710554729", "9366": "01929317146", "9444": "01722686593", "9677": "01617515542", "9689": "01913445991", "9940": "01937125919", "9974": "01829778869", "10219": "01821270363", "10233": "01799332613", "10274": "01746794407", "10634": "01710713764", "10661": "01679605115", "10669": "01824924837", "10757": "01739071420", "10815": "01815958630", "10862": "01834024295", "10963": "01754239360", "11101": "01620887163", "11418": "01937385120", "11442": "01609348400", "11724": "01646998266", "11736": "01799367693", "11886": "01729416143", "11890": "01736815756", "12014": "01925138846", "12234": "01924047439", "12302": "01728725781", "12448": "01872509360", "12507": "01721230990", "12605": "01918111227", "12636": "01925734212", "13134": "01712750625", "13156": "01863654606", "13192": "01930605049", "13396": "01921867057", "13463": "01722662928", "13562": "01922556681", "13747": "01924540127", "14214": "01731162782", "14304": "01780288202", "14390": "01992455716", "14492": "01733164489", "14536": "01811903738", "14576": "01753080489", "14585": "01852524571", "14603": "01708741062", "14691": "01915978934", "14692": "01832189875", "14718": "01750267707", "14853": "01945570985", "14920": "01945624370", "15275": "01723516427", "15289": "01739051655", "15303": "01937435730", "15501": "01714021385", "15525": "01930158175", "15561": "01710306411", "15748": "01841454188", "16088": "01924214252", "16103": "01966899865", "16223": "01932459822", "16319": "01741687545", "16409": "01711936881", "16488": "01915338701", "16554": "01954696620", "16647": "01815385030", "16660": "01752282148", "16671": "01918826078", "16782": "01962656447", "16792": "01636064632", "16858": "01307224412", "17033": "01917679395", "17121": "01910334380", "17257": "01989445027", "17266": "01931609061", "17497": "01911070955", "17529": "01825776935", "17596": "01690175676", "17618": "01949363527", "17867": "01711374525", "18011": "01811686273", "18366": "01614169375", "18510": "01788219014", "18702": "01932807274", "18705": "01707229455", "18840": "01917670456", "19175": "01728517287", "19309": "01927018650", "19703": "01916081477", "19974": "01745404178", "19989": "01611999268", "19994": "01618603781", "20059": "01789727658", "20131": "01959747293", "20245": "01710756582", "20517": "01789667745", "20550": "01917290810", "20740": "01735760157", "20988": "01758273168", "21102": "01860410015", "21130": "01851643477", "21182": "01846762788", "21317": "01726850690", "21396": "01916051952", "21415": "01823223596", "21543": "01714447573", "21700": "01720226428", "21912": "01823620581", "22115": "01936494542", "22169": "01721107914", "22535": "01966654669", "22572": "01739561287", "22669": "01343965771", "23121": "01920936688", "23812": "01748967124", "23827": "01978452502", "24427": "01648049723", "24446": "01912966255", "24451": "01627255752", "24690": "01745222525", "24833": "01886980188", "25100": "01772528635", "26701": "01996084035", "27995": "01877400939", "28288": "01776492375", "29474": "01303849290", "32379": "01953742578", "33699": "01717574559", "130": "01729749694", "216": "01688623720", "1189": "01918969282", "1210": "01922265661", "1644": "01832821898", "1754": "01719160506", "2163": "01830491292", "2454": "01811944718", "2547": "01920803557", "2939": "01747036709", "2989": "01731400249", "3080": "01714613225", "3114": "01917844374", "3456": "01786302680", "3745": "01742864085", "3793": "01916601588", "3881": "01739307581", "3888": "01914985239", "4027": "01919103101", "4031": "01916549585", "4765": "01845959545", "4830": "01719895788", "5178": "01731405239", "5683": "01990484022", "5972": "01728622834", "6181": "01955686581", "6250": "01726656128", "6314": "01710223722", "6672": "01739434781", "6689": "01714801351", "6838": "01824971948", "7087": "01671692252", "7167": "01726020809", "7689": "01673461162", "7764": "01752686180", "7870": "01721396263", "8132": "01922095467", "8266": "01921251313", "8358": "01726185144", "8795": "01813034773", "8854": "01913824437", "9323": "01819161927", "9811": "01919402370", "10007": "01733644735", "10146": "01718111951", "10296": "01818767841", "10354": "01790425980", "10371": "01611217282", "10414": "01918285075", "10629": "01722549580", "10630": "01838064111", "10646": "01914285417", "10652": "01732500499", "10835": "01862335154", "10886": "01839790949", "11111": "01939761652", "11336": "01720663939", "11341": "01831454153", "11383": "01609695161", "11541": "01929822963", "11612": "01926789787", "11629": "01959993666", "11725": "01785880830", "11791": "01780407251", "12170": "01714892873", "12440": "01913098477", "12480": "01918376467", "12525": "01725928280", "12635": "01751278926", "12647": "01630841147", "12944": "01930943639", "13300": "01601300012", "13375": "01829863372", "13417": "01632326755", "13476": "01735606318", "13553": "01710061148", "13643": "01300349314", "13721": "01726862110", "13742": "01859966966", "13995": "01751444678", "14143": "01624346345", "14498": "01966862303", "14511": "01726987415", "14649": "01950186401", "14663": "01723730231", "14715": "01792383823", "14874": "01622188797", "15018": "01821823736", "15463": "01731855007", "15760": "01823710110", "16076": "01686734508", "16351": "01991579360", "16383": "01639736542", "16416": "01992915677", "16455": "01920666832", "16465": "01997508516", "16475": "01986907397", "16610": "01914128160", "16620": "01730644177", "16642": "01723132020", "16664": "01956511802", "16763": "01601132475", "16901": "01740045012", "17009": "01882340208", "17139": "01779089932", "17255": "01754419577", "17395": "01710110741", "17636": "01758232840", "17700": "01635417121", "17761": "01617456377", "17780": "01732842638", "17798": "01751274663", "17814": "01955912097", "17951": "01760595296", "18040": "01615726625", "18044": "01812424441", "18313": "01814255372", "18577": "01753137279", "18701": "01751470118", "19161": "01722111388", "19553": "01984537142", "19798": "01871161764", "19817": "01924002878", "19831": "01911217699", "19843": "01704224308", "20002": "01700630393", "20004": "01911932133", "20218": "01718009784", "20244": "01790100413", "20341": "01309859203", "20366": "01824032554", "20587": "01815318050", "20744": "01916903155", "20869": "01911085875", "20912": "01912048933", "21027": "01616042363", "21030": "01736575281", "21292": "01789486523", "21302": "01303323282", "21399": "01745962695", "21487": "01752308040", "21685": "01828160960", "21702": "01912188699", "21800": "01933780177", "22730": "01863066902", "23070": "01760767330", "23436": "01973201879", "23445": "01628004950", "23448": "01960526669", "23682": "01980876201", "23704": "01727321701", "23833": "01993430262", "23852": "01735010094", "24019": "01923856939", "24234": "01708697330", "24271": "01308859070", "24515": "01610323164", "24750": "01739084776", "25026": "01922609434", "25064": "01868373975", "25473": "01719399682", "25750": "01990941691", "25966": "01978392049", "25971": "01877646436", "26113": "01711137676", "26118": "01984941684", "26119": "01876126383", "27361": "01949867537", "28205": "01977359025", "28268": "01774147383", "28354": "01703823667", "28545": "01766313885", "29066": "01609898140", "29515": "01734932741", "32043": "01906119385", "32536": "01971780882", "34233": "01779459236", "1572": "01913676766", "2046": "01917831272", "2070": "01745241672", "3775": "01768130343", "3894": "01742917120", "4840": "01408133650", "5556": "01720487208", "7005": "01929401004", "7746": "01714852528", "7827": "01731942576", "8352": "01731264779", "8499": "01986195004", "9137": "01791932942", "9228": "01723318032", "9993": "01629230221", "10206": "01728725017", "10788": "01989801896", "11627": "01812931895", "11995": "01790509310", "12065": "01846977179", "13263": "01672497464", "13966": "01947151150", "14554": "01738259110", "14581": "01780180377", "14651": "01723855352", "14673": "01941615015", "14948": "01761555551", "15039": "01921278895", "15195": "01775435881", "15332": "01884432223", "15337": "01766197635", "15465": "01788644071", "16246": "01915839126", "16721": "01609900277", "16731": "01743434433", "17766": "01627509055", "18320": "01777074721", "20303": "01931949030", "20616": "01756710610", "20783": "01838627825", "21026": "01926325443", "21687": "01762285654", "22289": "01936107402", "23497": "01766723519", "23560": "01869533020", "23987": "01757335636", "24220": "01903430006", "24282": "01705356927", "26837": "01984605801", "27087": "01943248269", "28864": "01777276012", "36134": "01644908497", "43115": "01837626882", "453": "01713802716", "701": "01732379677", "859": "01721540338", "1279": "01717808219", "1416": "01923258281", "1640": "01755093493", "2079": "01917733876", "2917": "01815314564", "3674": "01918289469", "3792": "01981231523", "4437": "01818567144", "4505": "01745569293", "5240": "01889339595", "5641": "01817632864", "5676": "01737969542", "6156": "01915150312", "6492": "01934590594", "7231": "01716446785", "7323": "01727441849", "7513": "01735025480", "7693": "01916610223", "8402": "01725893960", "9250": "01742504549", "9681": "01974771591", "9704": "01928380015", "9795": "01731174931", "10040": "01933849096", "10336": "01718263072", "10472": "01760473099", "10544": "01741401125", "10551": "01920108083", "11634": "01761508427", "11636": "01775472082", "11714": "01729701606", "12297": "01767661236", "12354": "01762378594", "12453": "01838596123", "12800": "01826312498", "13296": "01734029094", "13997": "01926749064", "14056": "01954125816", "14260": "01934536952", "14473": "01719505806", "14895": "01966343145", "14958": "01734407377", "15293": "01738062716", "16008": "01759704895", "16014": "01735464743", "16087": "01827325458", "16184": "01615800550", "16385": "01828990433", "16389": "01685380686", "16467": "01765189260", "16708": "01731100134", "17011": "01963132074", "17199": "01816911868", "17344": "01600124146", "17414": "01312385598", "17541": "01604407541", "17580": "01707607125", "17685": "01760115703", "17980": "01743672148", "18543": "01754224394", "18778": "01405480080", "19554": "01848137124", "20184": "01914969900", "20203": "01608098775", "20297": "01630501535", "20371": "01945570237", "20604": "01636124259", "20776": "01977382081", "21078": "01784547672", "21327": "01834272938", "21442": "01996803784", "21838": "01957662896", "21944": "01775718117", "23282": "01815428288", "23396": "01718755675", "23604": "01785660190", "23846": "01815298479", "24288": "01931472547", "26659": "01832301374", "27153": "01706213130", "27212": "01312151235", "28006": "01786244043", "28049": "01966738532", "29032": "01740590797", "29415": "01601225105", "29970": "01988292087", "30967": "01885957381", "31288": "01812065088", "31475": "01308966247", "31535": "01315576995", "32370": "01729380033", "63": "01721211553", "149": "01913986943", "183": "01912702187", "412": "01920157840", "643": "01839925453", "728": "01712496846", "1018": "01914798395", "1142": "01747966525", "1182": "01615807735", "1234": "01913053062", "1895": "01724526850", "1904": "01721644286", "2125": "01720984285", "2143": "01912767732", "2147": "01629184029", "2465": "01727669166", "2480": "01725697715", "2569": "01714618763", "3186": "01575729040", "3213": "01814100939", "3393": "01720377174", "3517": "01916837276", "4022": "01737648654", "4454": "01734672058", "4675": "01725674995", "4936": "01850952858", "5149": "01778903496", "5720": "01746967949", "5761": "01923408857", "6037": "01735989885", "6107": "01884705268", "6425": "01724726894", "6430": "01726957257", "6570": "01849130828", "6627": "01926611916", "7341": "01918670477", "7351": "01719610275", "7451": "01840758084", "7558": "01756928985", "7574": "01760309054", "7981": "01738748059", "8168": "01734712929", "8915": "01918728411", "9030": "01811920487", "9602": "01736641070", "10254": "01623362143", "10554": "01753110174", "10725": "01720692515", "10931": "01736711660", "11319": "01916311110", "11363": "01736255660", "11569": "01732240593", "11579": "01718591905", "11828": "01785879180", "11940": "01863090333", "12084": "01822894939", "12128": "01738747874", "12147": "01940766355", "12339": "01754331646", "12361": "01742923482", "12554": "01718372194", "12652": "01916701647", "12715": "01963885422", "12850": "01923856102", "13333": "01794718960", "13369": "01747194569", "13509": "01929409310", "13731": "01735079405", "13741": "01863570188", "13804": "01859558934", "14140": "01738092932", "14287": "01938102215", "14406": "01775379545", "14462": "01834944358", "14616": "01710271342", "14639": "01717987894", "14648": "01965828200", "14731": "01732185455", "14768": "01734697689", "14800": "01624885638", "14843": "01722735733", "14860": "01830875642", "14921": "01736138347", "14922": "01728060912", "15032": "01624414467", "15548": "01706972638", "15590": "01305475323", "15606": "01818609549", "16118": "01700872481", "16376": "01715095089", "16507": "01941325460", "16632": "01718256796", "16746": "01716624697", "16748": "01833074898", "16821": "01685332409", "17022": "01728578338", "17192": "01749329940", "17200": "01944731857", "17362": "01615512392", "17486": "01909862334", "17551": "01634670318", "17594": "01861570080", "17702": "01618917143", "17914": "01922737747", "17949": "01726182194", "17976": "01987730745", "18084": "01914831764", "18189": "01752727145", "18486": "01735878359", "19354": "01814840021", "19737": "01724303900", "19795": "01812680836", "19838": "01723248414", "19866": "01716853385", "19980": "01935133896", "20034": "01792034868", "20045": "01761272119", "20187": "01747976759", "20401": "01727829300", "20823": "01719909285", "20887": "01786563872", "20903": "01816357606", "20963": "01707581481", "20975": "01799388544", "21015": "01971010031", "21038": "01743081355", "21110": "01918658634", "21158": "01922240227", "21330": "01748639929", "21400": "01834935245", "21427": "01979957184", "21552": "01859675862", "21584": "01783614101", "21648": "01798859925", "21999": "01728293409", "22312": "01747259189", "22347": "01988209574", "22492": "01742744895", "22762": "01771865466", "23646": "01937817723", "23733": "01870324283", "23919": "01822484150", "23974": "01635636240", "24022": "01837363125", "24147": "01916142768", "24169": "01723805562", "24229": "01723679298", "24264": "01933015535", "24265": "01983755001", "24279": "01780708204", "24336": "01889030860", "24546": "01961235032", "24931": "01619225955", "25065": "01815701990", "25172": "01625122453", "25531": "01716148861", "25950": "01409362057", "25952": "01949256305", "26131": "01942895711", "26506": "01779347595", "26957": "01920919050", "27042": "01733028773", "27571": "01880191969", "27814": "01632135529", "28313": "01987572193", "29140": "01854432690", "29210": "01620571114", "30649": "01309582638", "30765": "01724882681", "30990": "01978468600", "31192": "01763348757", "31914": "01878173558", "32292": "01940924872", "32669": "01923030531", "33635": "01619946979", "33800": "01915592598", "34229": "01968353723", "238": "01911821326", "344": "01724072307", "579": "01815164817", "823": "01921188551", "865": "01734140101", "925": "01816183488", "1005": "01736213531", "1399": "01711737244", "2088": "01716227008", "2183": "01871033870", "3068": "01710175783", "3440": "01918509464", "4464": "01747411244", "4961": "01720162834", "5276": "01303471487", "5721": "01871105899", "6897": "01729167273", "7051": "01922558512", "7226": "01729788828", "8601": "01904363287", "9010": "01938266096", "9768": "01799358531", "11221": "01681422014", "11395": "01913368932", "12483": "01746659201", "12638": "01862100552", "13266": "01824116040", "14090": "01734327380", "14490": "01856759183", "15023": "01857503858", "15330": "01789950348", "15641": "01737078467", "15682": "01755404914", "16046": "01749005396", "16077": "01964733652", "16234": "01690298128", "17100": "01912489868", "17690": "01951259064", "18221": "01745043117", "20827": "01758658101", "21675": "01733443624", "21811": "01829645389", "22036": "01318813735", "22119": "01745375663", "23420": "01983774951", "24178": "01818433683", "25045": "01784470742", "25693": "01770440159", "26111": "01736604465", "27355": "01925817751", "28915": "01734067223", "29100": "01771938093", "31566": "01970812971", "685": "01717118162", "1080": "01724924707", "1107": "01715659527", "1800": "01710703585", "2122": "01710470544", "2674": "01759437111", "3609": "01823509826", "3729": "01998149194", "4171": "01959767474", "4213": "01724204518", "4513": "01778043882", "4680": "01644416013", "4928": "01880416311", "4959": "01726507705", "4968": "01969717673", "5326": "01718780966", "5507": "01757718882", "5606": "01639128144", "5726": "01934628923", "6341": "01739434258", "6510": "01721418057", "6847": "01721461199", "7201": "01851703067", "7251": "01710067354", "8137": "01948755545", "8204": "01921135836", "8422": "01671440661", "8440": "01712012773", "8936": "01933299061", "9662": "01917578278", "9801": "01947113820", "10304": "01925313388", "10434": "01939374794", "11180": "01760887220", "11353": "01938515860", "11491": "01937248483", "11532": "01941982649", "11700": "01760274447", "11845": "01887451003", "11868": "01958492879", "12033": "01722151714", "12094": "01761877089", "12247": "01856042923", "12408": "01616013713", "12637": "01939469565", "12699": "01731703836", "12770": "01944421343", "12772": "01914225888", "13593": "01723902003", "13654": "01799762476", "13810": "01914509705", "14068": "01737774210", "14198": "01717266579", "14305": "01812210402", "14316": "01858424580", "14440": "01841640684", "14659": "01783614111", "14710": "01608347788", "14744": "01854196494", "14859": "01639462705", "15355": "01790831346", "15469": "01779226084", "15863": "01833505010", "16072": "01997054420", "16075": "01716459563", "16309": "01723769873", "16512": "01340487994", "16655": "01998049353", "16677": "01918139007", "16867": "01841384231", "16971": "01770537484", "17150": "01613822117", "17182": "01981625615", "17372": "01787088257", "17386": "01912556630", "17434": "01817633574", "17472": "01787343591", "17571": "01825344830", "17579": "01927588244", "17688": "01917890159", "17928": "01849511581", "17943": "01884181808", "17945": "01756473393", "18247": "01741441295", "18431": "01985303382", "18520": "01987238206", "18936": "01973793055", "18965": "01720801663", "19286": "01822627438", "19311": "01780877061", "19863": "01739993855", "19881": "01833640180", "19929": "01736176324", "19956": "01703568282", "19966": "01983879034", "20104": "01748665969", "20185": "01949600240", "20469": "01925003734", "20622": "01913477530", "20630": "01642289658", "20635": "01790929232", "20671": "01842287547", "20712": "01712555716", "20862": "01738054498", "20895": "01711728525", "21009": "01736342459", "21059": "01928629861", "21297": "01633690592", "21310": "01910707804", "21349": "01871177563", "21369": "01746953881", "21391": "01318879914", "21419": "01648819628", "21461": "01625500381", "21480": "01914428776", "21481": "01938402594", "21503": "01409547389", "21510": "01721242492", "21614": "01738212219", "21964": "01714821223", "22018": "01810872297", "22077": "01745682855", "22319": "01710933010", "22479": "01724903860", "22576": "01679366055", "22582": "01935525432", "22593": "01738915650", "22618": "01846221320", "22648": "01856741630", "22680": "01631520904", "23208": "01316358974", "23515": "01965485671", "23666": "01708028496", "23786": "01722714350", "23955": "01846017007", "24018": "01851355455", "24128": "01798550435", "24176": "01879632828", "24180": "01932617705", "24456": "01948318038", "24460": "01985946538", "24537": "01930224737", "24545": "01836065617", "24605": "01737073035", "24646": "01988701563", "24844": "01894691720", "25028": "01631567563", "25412": "01966461855", "25955": "01337132882", "26144": "01823676635", "26151": "01733128970", "26175": "01724455073", "26181": "01992829030", "26693": "01972354528", "27136": "01836618424", "27274": "01767371077", "27294": "01945567294", "27430": "01608399785", "27501": "01763442877", "27509": "01613121091", "27946": "01835808141", "28036": "01772168351", "28982": "01857377626", "29099": "01608439160", "29104": "01977420161", "29132": "01967474462", "29289": "01751481696", "29562": "01614360797", "29914": "01909109000", "30475": "01918251865", "30549": "01990221364", "30638": "01926575425", "31866": "01601605512", "31949": "01623343203", "33074": "01622085840", "33208": "01920917414", "33925": "01714705864", "11": "01913091844", "472": "01724690577", "680": "01625167215", "1940": "01922182272", "3043": "01710286902", "3281": "01742094876", "3478": "01724964934", "3824": "01731371179", "4528": "01866249191", "4763": "01817648854", "4835": "01714506614", "4937": "01911930712", "5423": "01917482895", "6488": "01912092875", "6888": "01786407151", "7129": "01816836838", "7266": "01670290143", "7310": "01758866115", "8226": "01920204867", "8715": "01841025021", "8786": "01784385802", "8899": "01925125059", "9652": "01735891319", "9755": "01918816546", "9877": "01715526828", "9946": "01946163390", "10208": "01736508898", "10363": "01710341950", "10786": "01947472413", "10798": "01912334052", "10856": "01967248592", "11209": "01716255188", "11465": "01783771501", "12138": "01799273766", "12256": "01714854430", "12263": "01648454648", "12472": "01921477790", "12488": "01770982469", "12593": "01609438567", "12621": "01754911645", "13052": "01612567023", "13199": "01739557230", "13398": "01926465190", "13407": "01916065416", "13428": "01988919977", "13570": "01746637567", "13619": "01845396949", "13696": "01928263272", "13925": "01936481462", "13984": "01402311878", "14045": "01925670221", "14072": "01767389860", "14258": "01989020403", "14265": "01736939044", "14476": "01911178672", "14507": "01712398892", "14769": "01745633606", "14847": "01753639356", "15207": "01970839172", "15223": "01741142819", "15273": "01935667191", "15464": "01720908994", "15795": "01817264710", "16089": "01752628038", "16229": "01778660741", "16244": "01735182901", "16324": "01626493573", "16574": "01951668949", "16643": "01717265113", "16724": "01734159265", "16877": "01914296014", "16995": "01796501855", "17056": "01902034882", "17066": "01743956301", "18004": "01824027587", "18478": "01646776532", "18548": "01989239796", "18642": "01784138284", "18944": "01951515272", "19150": "01822971606", "19985": "01626943000", "20394": "01984537141", "20557": "01720307217", "20850": "01940199151", "20956": "01904997949", "21542": "01706038379", "21546": "01729519015", "21726": "01739187105", "21807": "01716970184", "22009": "01936970513", "22122": "01747957054", "23574": "01846142740", "23749": "01851926261", "23839": "01766069722", "24112": "01786810935", "24203": "01648054913", "24260": "01931518798", "24301": "01946273118", "24425": "01866995668", "24911": "01710712653", "25228": "01933987976", "25676": "01768035416", "26783": "01938217664", "27448": "01315420102", "27524": "01842322272", "27576": "01822253027", "27589": "01755130812", "27626": "01887422692", "27679": "01952386757", "28155": "01746622567", "28458": "01612954404", "28542": "01982925676", "29370": "01915035016", "30472": "01787558311", "31320": "01742872803", "31568": "01925956004", "31679": "01840032610", "32215": "01830763422", "32262": "01850999275", "32542": "01629938362", "32732": "01619397241", "33960": "01817167978", "33990": "01868473252", "34069": "01970091187", "987": "01724488977", "1084": "01815807100", "1156": "01746979001", "1886": "01713631196", "3285": "01923281654", "3319": "01911804564", "5033": "01734552864", "5541": "01817945239", "5654": "01720389304", "5879": "01749463809", "6114": "01752761288", "6343": "01739266726", "7217": "01826613158", "9003": "01925728331", "10131": "01684192590", "10179": "01712050412", "11436": "01728867278", "11832": "01742094090", "11902": "01927032524", "12470": "01612324632", "12919": "01740550662", "13542": "01883528521", "13906": "01742767501", "14153": "01407149393", "14295": "01942656659", "14301": "01748099850", "14580": "01922225657", "14894": "01984950610", "15302": "01712980878", "15637": "01787394702", "16101": "01776161969", "16240": "01945586422", "16781": "01764113643", "16931": "01933675592", "17028": "01515600565", "17239": "01783604168", "17520": "01674220219", "17623": "01733163327", "17638": "01851515683", "17718": "01935183290", "17871": "01739120493", "17880": "01799317134", "18017": "01736554762", "18232": "01781192210", "18738": "01601988558", "19266": "01643439092", "19374": "01797463657", "19938": "01611667270", "19957": "01882536659", "20182": "01751088502", "20205": "01734887254", "20967": "01842141890", "21209": "01930176654", "21438": "01736310607", "21816": "01735751235", "22179": "01715317028", "22316": "01714239801", "22629": "01717799452", "23067": "01754872724", "24000": "01912896744", "24159": "01927700645", "24235": "01768585529", "24244": "01977973526", "24300": "01754442355", "24374": "01918108700", "24428": "01816393480", "25354": "01926976014", "26991": "01910206817", "27217": "01684832805", "28193": "01937629503", "28610": "01891660238", "29034": "01700695857", "29528": "01916363616", "30234": "01626226782", "30716": "01822339124", "30872": "01738411093", "31783": "01637523281", "31855": "01995244161", "31955": "01641119133", "33066": "01839659335", "33090": "01300988321", "33147": "01853353411", "33282": "01952713817", "34141": "01931721413", "73": "01756003536", "219": "01985574425", "234": "01916924216", "263": "01849354680", "351": "01717840365", "1516": "01919942364", "1561": "01550501220", "1876": "01985015713", "1901": "01623917424", "2191": "01722381850", "2885": "01810695191", "3096": "01737482625", "3181": "01744839225", "4288": "01916374853", "4400": "01911992112", "4489": "01703861722", "4608": "01914336446", "4754": "01920179218", "5515": "01727319537", "6584": "01921034876", "6964": "01918220970", "7073": "01819451222", "7439": "01924016503", "7680": "01724357289", "7836": "01916216620", "7993": "01727450475", "8103": "01753363922", "8560": "01800587770", "8894": "01845993636", "8930": "01921262475", "8969": "01735337790", "9020": "01814390571", "9177": "01920666791", "9383": "01301220571", "9639": "01716321014", "10407": "01752411393", "10618": "01747224209", "10785": "01721789067", "11000": "01937461997", "11252": "01813309544", "11584": "01732301817", "11628": "01706672950", "11841": "01708187022", "11846": "01735011166", "11907": "01922312741", "12099": "01752581979", "12384": "01757497776", "12667": "01758489753", "13373": "01795962884", "13405": "01749139118", "13550": "01741563290", "13634": "01922342754", "13953": "01329544131", "14319": "01739234161", "14465": "01746470291", "14470": "01703424480", "14483": "01610570858", "14537": "01953573570", "14612": "01729718511", "14619": "01862126580", "14910": "01731194449", "14993": "01305691150", "15090": "01925434561", "15397": "01921584721", "15604": "01814057548", "16125": "01920869633", "16149": "01627782235", "16377": "01770434339", "16697": "01307686286", "16806": "01774244903", "16879": "01938954443", "16913": "01744729260", "16943": "01774119799", "16978": "01751408989", "17246": "01770995150", "17515": "01731312886", "17560": "01719902517", "17584": "01792409664", "17628": "01776708544", "18122": "01902147092", "18505": "01745958402", "18582": "01784452067", "19613": "01720138565", "19899": "01813220665", "19942": "01743929598", "20461": "01724258497", "21120": "01966824742", "21389": "01923611700", "21560": "01930173164", "21777": "01925817470", "21972": "01757724269", "22508": "01714875496", "23404": "01936628017", "23416": "01715299895", "23528": "01868103546", "23699": "01834221406", "23873": "01762651669", "23949": "01725777613", "23998": "01924404489", "24191": "01725828922", "24381": "01625460699", "24441": "01748434502", "24593": "01609351392", "24627": "01843661121", "24864": "01983306527", "25038": "01761885139", "26454": "01751791436", "26485": "01913330796", "27268": "01925736066", "27330": "01301316261", "28504": "01322545691", "28537": "01935093475", "28806": "01973853416", "28897": "01751487283", "29263": "01771071507", "29298": "01641426743", "29476": "01811894696", "29508": "01626300239", "29876": "01889912936", "30637": "01926630602", "30796": "01722345731", "30861": "01751881101", "31809": "01308502327", "33846": "01836527557", "638": "01738368896", "5323": "01883487368", "5544": "01739185670", "7608": "01913664993", "8962": "01763880490", "9747": "01670951520", "16356": "01822485468", "16807": "01779113313", "19756": "01984914383", "20052": "01627215765", "20126": "01795403547", "20369": "01969166873", "21750": "01842480200", "22445": "01626665925", "22498": "01747518320", "24835": "01913957126", "26740": "01937022485", "26935": "01911499960", "27433": "01875117315", "28004": "01776032428", "29264": "01787998873", "29374": "01937915183", "29389": "01731390344", "30502": "01924152176", "31604": "01312952446", "31779": "01302801741", "31784": "01914624654", "31894": "01636257188", "32183": "01745877656", "32840": "01716942415", "33745": "01723988214", "34356": "01762765386", "43216": "01853962760", "327": "01911137090", "2456": "01673342828", "5952": "01973042414", "6435": "01712227230", "6773": "01725373524", "7824": "01924081447", "8133": "01783614127", "10098": "01912255750", "10553": "01728364383", "11498": "01937889455", "11671": "01731250096", "12317": "01791418945", "14669": "01738589216", "15368": "01862173111", "15856": "01924124835", "16483": "01764365445", "16596": "01716836042", "18234": "01755053629", "19329": "01813241694", "20530": "01631983370", "21072": "01639406044", "21450": "01977277111", "21557": "01846177635", "21713": "01715297740", "23499": "01716820180", "27535": "01888107840", "28373": "01910515960", "28453": "01304125411", "28454": "01915486125", "28683": "01794085202", "28695": "01866636329", "28866": "01902937451", "29557": "01732120139", "3035": "01813261892", "4237": "01878160121", "4261": "01725328217", "5238": "01731288070", "5350": "01823989737", "6618": "01753608760", "10408": "01921255961", "10454": "01721588856", "16243": "01729414446", "17081": "01820182593", "17118": "01727241332", "17387": "01921395984", "18690": "01624927969", "19141": "01869348870", "20101": "01719844278", "20315": "01858040181", "20915": "01540142547", "21951": "01710403174", "22060": "01823718592", "22632": "01715126698", "22674": "01705582230", "24233": "01610695640", "24281": "01632896761", "24608": "01788899780", "27336": "01936904820", "27403": "01811666837", "28573": "01920491435", "28979": "01603686460", "30665": "01889630094", "30841": "01916429846", "32034": "01636470924", "32318": "01996515424", "32908": "01932638773", "1819": "01712919678", "4514": "01818887761", "5459": "01740078723", "6383": "01916581473", "8761": "01944143032", "12485": "01782674897", "13279": "01916133285", "13695": "01775144817", "16107": "01929492669", "17291": "01916942300", "19924": "01834825780", "20088": "01784833341", "20222": "01866857676", "21136": "01764252484", "22081": "01904903628", "22213": "01733787496", "22380": "01735451540", "24101": "01305217700", "24603": "01781798868", "26117": "01708419899", "26123": "01745163894", "26698": "01917464658", "27299": "01601681820", "27979": "01644886022", "28923": "01849178222", "29747": "01871690503", "29823": "01845824084", "30579": "01828694100", "31474": "01700683741", "31920": "01783288868", "33434": "01766933673", "34488": "01758848462", "35801": "01618730403", "4182": "01725565371", "7687": "01719983182", "9638": "01728048841", "11320": "01836557377", "11381": "01820245524", "15266": "01728924418", "18062": "01853233645", "18128": "01999867696", "19559": "01714212022", "21306": "01718760425", "22530": "01840439431", "24082": "01749752250", "26114": "01923565005", "27285": "01615707315", "28245": "01739267554", "28585": "01751706848", "28667": "01612926780", "29000": "01928794265", "29436": "01767072634", "29929": "01613257828", "30441": "01816890927", "30863": "01756667460", "31021": "01784413767", "31868": "01747176272", "32310": "01629028388", "33723": "01729123295", "33793": "01626717540", "33965": "01744585463", "35832": "01842521133", "37191": "01923758247", "41297": "01857246044", "44003": "01798092852", "55386": "01403389451", "1913": "01928351660", "9015": "01733970670", "9358": "01956518445", "11769": "01675000785", "12130": "01710653994", "12619": "01710197420", "14249": "01754700138", "15650": "01727115828", "16919": "01729467445", "17090": "01813391297", "19243": "01775701035", "20226": "01914562209", "22059": "01751440317", "24439": "01608073825", "27028": "01826122431", "28120": "01756747288", "28673": "01829958258", "31069": "01885799332", "31280": "01727892199", "31284": "01920159846", "31681": "01619673564", "32966": "01836512127", "34148": "01839357806", "34397": "01765417584", "36662": "01835036353", "36874": "01738221892", "36921": "01315575237", "37230": "01710194634", "37341": "01776310255", "37396": "01629248966", "37632": "01821878574", "40605": "01819765202", "55395": "01721272898", "542": "01728525328", "1448": "01912462277", "1806": "01987873234", "8798": "01746343839", "10022": "01722610396", "10196": "01913452311", "12443": "01731485971", "13146": "01721044337", "14504": "01750131953", "17821": "01979452205", "19116": "01751146928", "19362": "01625377254", "21293": "01876518556", "22682": "01816296778", "24654": "01785565216", "24870": "01975386803", "29328": "01882720013", "30671": "01622566874", "31487": "01626509154", "32119": "01780264496", "32642": "01601408088", "33532": "01820222676", "34185": "01767312132", "36629": "01740513440", "36642": "01822353541", "37488": "01799382394", "37662": "01731054748", "40832": "01911446442", "42138": "01794298240", "42420": "01921148326", "49560": "01648258673", "55023": "01737163100", "55382": "01923535553", "61": "01814316165", "5012": "01741763900", "7597": "01815322881", "8092": "01837224988", "8305": "01928801313", "8424": "01715572935", "11607": "01629615327", "12460": "01723232112", "14139": "01926244986", "14169": "01823562879", "15065": "01918339439", "16523": "01729179984", "16951": "01726606578", "18329": "01827561323", "18344": "01778514148", "21076": "01811582798", "24717": "01854556189", "27168": "01763446828", "27568": "01916071260", "27993": "01916660236", "29326": "01305790720", "30056": "01312881915", "30984": "01962623037", "31091": "01787612970", "31285": "01929323182", "31967": "01851291781", "33143": "01724546578", "33196": "01647855686", "33215": "01754479072", "34349": "01734166409", "34449": "01936060894", "34485": "01937368809", "36584": "01825383326", "56": "01818975150", "299": "001915-440411", "751": "01723441046", "1353": "01918371080", "1934": "01815053078", "2482": "01770271944", "2877": "01921257593", "2935": "01725058084", "3246": "01818852517", "3332": "01716214579", "3610": "01755056488", "3642": "01737773505", "4077": "01736420434", "4207": "01768097857", "4681": "01721115713", "5543": "01726219555", "5605": "01739557230", "5713": "01797182456", "5820": "01821765680", "6293": "01918955184", "6593": "01734558151", "6676": "01722186687", "7025": "01879626671", "7306": "01725663942", "7346": "01719740172", "7418": "01796188484", "7561": "01933228197", "7596": "01823735687", "7892": "01945815979", "8349": "01816020376", "8691": "01916222860", "8988": "01610371625", "9245": "01935627535", "9274": "01946244611", "9432": "01710197217", "9707": "01926577574", "9952": "01865276393", "10043": "01914022114", "10055": "01943053036", "10176": "01918913754", "10187": "01838942463", "10258": "01707707852", "10436": "001870-321572", "10762": "01632461582", "10936": "01725750275", "11058": "01921072575", "11556": "01854809896", "11575": "01747435965", "11611": "01921543807", "11718": "01949503785", "11909": "01628883278", "12092": "01912487762", "12171": "01724590399", "12287": "01916625168", "12325": "01775260141", "12812": "01738881979", "12866": "01817227918", "12932": "01789913171", "13144": "01816289567", "13148": "01946899732", "13964": "01824992981", "13972": "01987419346", "14080": "01310017562", "14116": "01972039692", "14118": "01944745288", "14131": "01917110758", "14308": "01710493445", "14560": "01710662083", "15079": "01934704263", "15430": "01915946719", "15708": "01725556359", "15935": "01712483378", "16303": "01714629450", "16352": "01725908312", "16656": "01626302770", "16779": "01930889727", "16944": "01864915224", "17224": "01796701032", "17293": "01939701869", "17389": "01717626832", "17391": "01926042898", "17704": "01745684157", "17773": "01742092088", "17869": "01825560202", "17989": "01717334673", "18704": "01304358979", "18783": "01991298484", "19014": "01721869671", "19616": "01682345762", "19620": "01712966979", "19626": "01920624763", "19734": "01771956712", "19895": "01955718512", "20056": "01833250310", "20157": "01631934307", "20163": "01738750012", "20165": "01402180937", "20623": "01714898369", "21095": "01731432898", "21271": "01887343189", "21322": "01832558551", "21454": "01742476841", "21611": "01840180286", "21703": "01957747073", "21908": "01905972003", "21975": "01740459595", "21989": "01618551713", "21995": "01821427875", "22030": "01961754539", "22658": "01742812210", "22676": "01705358657", "23415": "01325816303", "23449": "01757239655", "23514": "01766117967", "23695": "01798125219", "23737": "01929353613", "23975": "01732105091", "24458": "01648482750", "24555": "01630101448", "24684": "01959261943", "24749": "01959445568", "24859": "01974054554", "25066": "01748096701", "25075": "01767121003", "25295": "01771156118", "25427": "01766592866", "25896": "01873129263", "26660": "01885164460", "26663": "01762336535", "26895": "01914627613", "27064": "01928205686", "27073": "01921665858", "27154": "01812768635", "27266": "01977331079", "27298": "01744516819", "27303": "01973809361", "27523": "01916615937", "27533": "01859258866", "27583": "01798420627", "27658": "01919643008", "27863": "01983779662", "27962": "01745125196", "27966": "01763066975", "28457": "01642922651", "28638": "01852205361", "28678": "01817492489", "28696": "01608349137", "28722": "01611891590", "28862": "01939894183", "28911": "01755743436", "29119": "01629978130", "29121": "01953256479", "29176": "01707695481", "29183": "01823515052", "29280": "01760026193", "29388": "01986986301", "29465": "01745747064", "29769": "01797756688", "30000": "01902814914", "30178": "01714349023", "30230": "01704706896", "30263": "01828037844", "30463": "01734753412", "30556": "01819074196", "30600": "01609836878", "30655": "01790332164", "30862": "01310663678", "30892": "01815159991", "30899": "01929862292", "31059": "01728761470", "31116": "01892721836", "31349": "01325428036", "31456": "01774880100", "31467": "01741809614", "31483": "01854646621", "31489": "01923242007", "31590": "01799797449", "31621": "01818017013", "31676": "01926168340", "31753": "01604342122", "32156": "01625991248", "32192": "01721080775", "32309": "01904975221", "32320": "01734724885", "32344": "01314312616", "32362": "01945532285", "32377": "01892762539", "32409": "01631857173", "32502": "01734712339", "32505": "01865432675", "32723": "01954929708", "32943": "01902620190", "33003": "01823183263", "33017": "01747028410", "33113": "01403604761", "33122": "01794080862", "33159": "01814609003", "33168": "01733268387", "33203": "01747266606", "33207": "01890905032", "33251": "01302596515", "33275": "01567987083", "33326": "01611676703", "33379": "01839719342", "33392": "01860326832", "33421": "01716590487", "33488": "01625267154", "33544": "01626353048", "33671": "01943719890", "33707": "01811630255", "33756": "01608790379", "33782": "01645648561", "33808": "01303620390", "33919": "01846098786", "33933": "01609334456", "34299": "01784445758", "34517": "01836165942", "34642": "01834628244", "36023": "01676125589", "36561": "01838431700", "36766": "01743341098", "37133": "01728110095", "37372": "01842244471", "37420": "01723791876", "37503": "01302722069", "37504": "01876509035", "37698": "01758530766", "37725": "01853728013", "39057": "01895425083", "39080": "01748301206", "39269": "01755430456", "40652": "01931294087", "40917": "01707089103", "41272": "01766259053", "41424": "01705517604", "41534": "01925310873", "41621": "01302261172", "41629": "01325929754", "41715": "01311724556", "41763": "01746785400", "41851": "01608108056", "41861": "01626575707", "41895": "01641002069", "42678": "01937353598", "42749": "01796142413", "42784": "01857163917", "42923": "01840552632", "42979": "01763786198", "43198": "01919365319", "43538": "01717874316", "43660": "01638111300", "43685": "01735940287", "43843": "01600898205", "43991": "01705956902", "44342": "01716047488", "46892": "01918739181", "46977": "01926580463", "47225": "01634748987", "47536": "01322400635", "49216": "01600259550", "49541": "0133118603", "49797": "01721631715", "49902": "01934589955", "50040": "01758805309", "50340": "01971578892", "51372": "01892767092", "52298": "01838169096", "52321": "01914664195", "53873": "01842365897", "55860": "01796607564", "56118": "01761982943", "64849": "01791402652", "65737": "01826506223", "67572": "01773971765", "70820": "01878421071", "1052": "01712483378", "1556": "01672706120", "3229": "01727757780", "3709": "01872944298", "5166": "01753297355", "5234": "01786864171", "5311": "01734199299", "5984": "01966735390", "6020": "01925960052", "6048": "01723280922", "6542": "01678594628", "6632": "01728777077", "6652": "01920689643", "6810": "01752805729", "7170": "01937022583", "7359": "01710824381", "7457": "01942837616", "8865": "01757335233", "9376": "01923231199", "9721": "01796528752", "9883": "01917622117", "10156": "01869527925", "10236": "01942576775", "10299": "01714267141", "10405": "01710786721", "11384": "01933204633", "11544": "01916191060", "11964": "01911702734", "11998": "01746805154", "12474": "01855924790", "12900": "01521767548", "13019": "01947548225", "13235": "01719011008", "13912": "01830130610", "13986": "01753423939", "14166": "01843599330", "14173": "01767764399", "14451": "01733287178", "14683": "01835413297", "14747": "01787946354", "14803": "01638320284", "14890": "01819422130", "15118": "001829-047509", "15196": "01911992124", "15448": "01843036523", "15577": "01993966383", "16183": "01731133614", "16275": "01518350456", "16386": "01911207363", "16588": "01728907454", "16593": "01727707913", "17027": "01717651323", "17254": "01831580312", "17517": "01309652389", "17647": "01308039242", "17947": "01915793181", "18086": "01931668210", "18177": "01943736984", "18575": "01625500381", "18981": "01707607860", "19127": "01946199417", "19357": "01817774150", "19867": "01711650673", "20354": "01737857282", "20399": "01319417388", "20501": "01988671226", "21169": "01779525812", "21282": "01720812524", "21622": "01758433226", "22097": "01755209870", "22124": "01778747762", "22196": "01763970700", "22256": "01815046641", "22359": "01814856899", "22672": "01913108750", "23266": "01813274878", "23305": "01787491265", "23338": "01770268649", "23511": "01858038836", "23647": "01924019113", "23796": "01746761125", "23992": "01823918645", "24057": "01915750742", "24127": "01684860247", "24443": "01568720420", "24484": "01727147917", "24716": "01977914658", "24763": "01674617841", "24984": "01835001302", "25005": "01925568886", "25180": "01843711736", "25519": "01739991668", "26135": "01601168218", "26499": "01721479276", "26514": "01768353752", "26656": "01736634926", "26704": "01618670362", "26834": "01983735381", "27357": "01746464011", "27584": "01646761024", "28206": "01829442673", "28521": "001608-788242", "28694": "01306343409", "28759": "01917022853", "28761": "01748473718", "28907": "01845210697", "28999": "01403486858", "29102": "01778590512", "29118": "01742089392", "29409": "01990344845", "29481": "01790644355", "29779": "01762201887", "29940": "01316090023", "30002": "01778833944", "30055": "01703675321", "30535": "01639340512", "30756": "01785049754", "30779": "01405500296", "30815": "01726225756", "30880": "01735948539", "31010": "01968852900", "31019": "01773235450", "31276": "01771329835", "31531": "01600002677", "31534": "01817496591", "31611": "01892752592", "31916": "01948406617", "32122": "01627943896", "32151": "01613404940", "32241": "01828190920", "32264": "01854141597", "32364": "01305097785", "32380": "01612290689", "32384": "01631877144", "33108": "01732843640", "33444": "01935364924", "33459": "01911601466", "33614": "01852646545", "33646": "01795900328", "33781": "01770306946", "34029": "01854960906", "34034": "01863010691", "34123": "01728851785", "34178": "01937862581", "34288": "01831183303", "35794": "01749404199", "36391": "01719056982", "36556": "01791512223", "36611": "01933424968", "36616": "01765586361", "36647": "01603497966", "36657": "01624805661", "36732": "01956340368", "36809": "01902703323", "36820": "01765004881", "36893": "01734737158", "36940": "01918503414", "36956": "01912465261", "37068": "01753959012", "37186": "01838754553", "37451": "01771284236", "37485": "01315083772", "37492": "01741117624", "37519": "01822607092", "37651": "01945406825", "37656": "01797249132", "37732": "01714304257", "38789": "01676415345", "38834": "01305755401", "38930": "01821632935", "38980": "01739796639", "39194": "01305019767", "39360": "01736939010", "39445": "01755156185", "39462": "01615547373", "39516": "01746120615", "40655": "01641574710", "40731": "01892713574", "40796": "01914383459", "40837": "01977612383", "40868": "01689040345", "41039": "01923861098", "41067": "01738292517", "42593": "01942311718", "42725": "01984537133", "42880": "01764829765", "42924": "01858260108", "43043": "01703839375", "43061": "01636433525", "43165": "01770518697", "43170": "01759607630", "43581": "01616490598", "43698": "01963563300", "43945": "01922919126", "44304": "01726107830", "46926": "01786163610", "47253": "01836208046", "47356": "01721447308", "47546": "01862894633", "47672": "01793071378", "48973": "01927991542", "49217": "01929070406", "49439": "01752411024", "49680": "01832309314", "50021": "01721388491", "50131": "01721981660", "50156": "01934013075", "50393": "01928970217", "50532": "01870251584", "50646": "01851050912", "50653": "01813155288", "50841": "01811863009", "50864": "01866685449", "50895": "01852580922", "51036": "01766439617", "51215": "01329005246", "51259": "01400815897", "51279": "01312653913", "51312": "01975314836", "51499": "01403005015", "51600": "01318366840", "51814": "01798337734", "51887": "01811771113", "51958": "01774739446", "51959": "01317435637", "52504": "01909486393", "53664": "01406954634", "53773": "01749837918", "53788": "01607635790", "53927": "01707283628", "54974": "01853532779", "54975": "01916700051", "55068": "01745771987", "55124": "01860571695", "55504": "01688282506", "55610": "01533147129", "55660": "01609490133", "55954": "01845347415", "56057": "01612547863", "58199": "01891868757", "64596": "01687961895", "64634": "01873717446", "64636": "01866240440", "64658": "01792297489", "64964": "01775383169", "65193": "01607442730", "65308": "01811988907", "65429": "01897313219", "65621": "01886874293", "65658": "01822447086", "65767": "01851804282", "65845": "01953717618", "65848": "01749904993", "65913": "01813028551", "66847": "01845355040", "67134": "01609202525", "67172": "01828649360", "68180": "01754466256", "68327": "01914871056", "68528": "01704996943", "68725": "01771848570", "68802": "01608772642", "68820": "01648319485", "68918": "01930405135", "68974": "01744421964", "69484": NaN, "69493": "01601586148", "69624": "01836661221", "69930": NaN, "69971": "01828878985", "70249": "01857809050", "70360": "01913239129", "70389": "01320589226", "70608": "01322649528", "70611": "01741605525", "78": "01607475151", "203": "01725200606", "972": "01924327857", "1467": "01742468958", "2264": "01942213650", "2879": "01718793347", "3381": "01720953253", "3501": "01721940948", "3752": "01827080050", "4415": "01731288276", "4824": "01933547258", "5260": "01978272281", "5594": "01721649427", "5928": "01916709905", "6597": "01714882179", "7610": "01813037741", "8057": "01754919232", "8562": "01821743983", "8719": "01922584872", "8773": "01614222133", "8860": "01717269302", "9024": "01711866683", "9106": "01767835174", "9181": "01745208521", "9205": "01955153637", "9541": "01916468190", "9555": "01833019622", "9658": "01835252673", "10003": "01971716399", "10026": "01838239926", "10294": "01710214910", "10352": "01922166216", "10664": "01989477801", "10668": "01815469492", "11145": "01950169725", "11793": "01716696478", "11796": "01736092468", "11863": "01875500725", "12174": "01633010137", "12382": "01710179308", "12447": "01982047312", "12530": "01727825209", "12705": "01718723582", "12984": "01757705303", "12986": "01985993993", "13082": "01825307725", "13355": "01644469506", "13359": "01639294179", "13505": "01718328659", "13667": "01787066221", "13935": "01821345284", "14025": "01754308482", "14123": "01735084158", "14359": "01710747957", "14487": "01914971933", "14563": "01982478008", "14911": "01798324732", "14914": "01981448464", "15054": "01944849190", "15147": "01744987710", "15181": "01604993252", "15544": "01742723534", "15551": "01710914864", "16348": "01923415147", "16796": "01643939336", "16876": "01964386508", "16893": "01995176752", "16904": "01817060720", "17053": "01960790227", "17123": "01773975615", "17324": "01639572335", "17350": "01738272725", "17648": "01780233820", "17719": "01993756242", "18031": "01740603029", "18070": "01724446315", "18306": "01963220725", "18596": "01738859874", "18750": "01824125740", "18886": "01917412138", "19008": "01888167960", "19246": "01613249369", "19271": "01712536979", "19700": "01739714579", "19728": "01727468393", "19729": "01758127244", "19885": "01605132690", "19964": "01918371297", "20830": "01960176576", "21354": "01728053383", "21576": "01917263880", "21689": "01723471514", "21776": "01312666365", "21901": "01834419612", "21916": "01904889987", "21932": "01973639169", "21979": "01314951254", "22403": "01915007290", "22436": "01922231587", "23156": "01824796050", "23348": "01314944437", "23502": "01812656819", "23561": "01969428200", "23586": "01686558483", "23635": "01745862361", "23756": "01709221416", "24230": "01317265946", "25055": "01946285848", "25256": "01715004351", "25287": "01917410935", "25959": "01874241593", "26774": "01984148950", "26831": "01715297435", "26882": "01930156215", "26909": "01305512683", "26950": "01721481436", "27061": "01968075592", "27241": "01306889875", "27277": "01627632255", "27362": "01912669880", "27532": "01710298688", "27770": "01737284951", "27823": "01710186038", "27869": "01860634390", "28030": "01799179232", "28175": "01874621261", "28422": "01603591637", "28423": "01751534801", "28611": "01725904384", "28834": "01717787358", "28903": "01831932985", "29031": "01860109521", "29079": "01721145701", "29353": "01818551191", "29432": "01748240909", "29598": "01930535721", "29811": "01845028597", "29813": "01308554728", "29910": "01841050332", "30104": "01970348086", "30149": "01729558618", "30227": "01883388610", "30529": "01710370050", "30547": "01736630786", "30626": "01729846294", "30648": "01742747402", "30825": "01628239660", "30982": "01815044082", "31003": "01792972148", "31060": "01955408482", "31084": "01929823568", "31212": "01882822105", "31333": "01999981263", "31435": "01943776887", "31485": "01611654165", "31549": "01759477319", "31708": "01912441803", "31976": "01635383624", "32055": "01855279326", "32360": "01963505408", "32404": "01759023548", "32533": "01643552646", "32547": "01834715769", "32588": "01636905601", "32691": "01764505820", "32829": "01670741189", "32832": "01945567294", "32946": "01575428947", "32991": "01966213989", "32998": "01942325456", "33025": "01923054039", "33086": "01792555730", "33148": "01918119852", "33261": "01875999294", "33289": "01706585270", "33534": "01401980786", "33777": "01780400266", "33869": "01634645812", "33874": "01726779533", "33890": "01860454747", "33968": "01799184101", "33991": "01626836126", "34107": "01880920045", "34139": "01300657105", "34243": "01609288602", "34403": "01786787463", "34689": "01735330054", "34693": "01817823836", "36029": "01519602820", "36708": "01856616625", "36754": "01877050206", "36780": "01711072477", "36983": "01309822829", "36994": "01815168768", "37102": "01735134836", "37264": "01822447915", "37304": "01781361750", "37311": "01309806114", "37339": "01869573978", "37386": "01886942981", "37406": "01317121826", "37554": "01822591757", "37579": "01810117433", "37599": "01813140074", "37608": "01987102160", "37625": "01720379042", "37735": "01612688593", "38918": "01405578629", "38961": "01772808003", "38965": "01746872303", "39196": "01964468395", "39465": "01780052004", "40926": "01788696970", "41231": "01781877776", "41321": "01617456376", "41433": "01742280770", "41438": "01774219742", "41459": "01308674590", "41585": "01930585770", "41650": "01627095755", "41932": "01754928826", "42021": "01323767696", "42055": "01610687228", "42090": "01784805466", "42932": "01785727045", "42946": "01612459363", "43026": "01743343484", "43055": "01684442443", "43148": "01830663005", "43367": "01862270051", "43477": "01750140524", "43598": "01687692638", "43648": "01709508548", "43697": "01568320250", "43750": "01837140978", "44021": "01750270447", "44060": "01408131161", "44167": "01735747780", "44212": "01917560819", "47052": "01758680891", "47054": "01537217689", "47387": "01400958509", "47428": "01602791709", "47431": "01840531490", "47558": "01715889026", "47602": "01766498536", "47683": "01741124783", "48803": "01676266151", "48839": "01916577792", "49289": "01766304845", "49320": "01315600392", "49443": "01742294703", "49669": "01734532769", "49730": "01628336328", "49755": "01726920770", "49845": "01776289193", "50029": "01985135276", "50402": "01749902260", "50781": "01925878206", "50939": "01904994722", "51562": "01759947718", "52503": "01333867255", "53753": "01612083154", "53766": "01994974301", "53855": "01747799014", "53928": "01960473090", "55049": "01852969748", "55177": "01721370016", "55192": "01874012113", "55375": "01842607730", "55456": "01951239531", "55797": "01780267708", "56116": "01611832176", "64630": "01717970896", "65868": "01782505248", "86": "01921442742", "916": "01746750945", "993": "01944434603", "1047": "01735987424", "2048": "01917837579", "3422": "01967420418", "3682": "01409015550", "3954": "01715396704", "5374": "01916984041", "5450": "01942567571", "5785": "01726237210", "7607": "01929740379", "8075": "01916883484", "8246": "01735614408", "8290": "01710741717", "8565": "01712454632", "8866": "01912912780", "9064": "01710196131", "9159": "01919932880", "9318": "01746675049", "9412": "01865402763", "9735": "01750741659", "9816": "01716790245", "10276": "01728956661", "10429": "01911323445", "11402": "01716284926", "11602": "01793235233", "11982": "01581122629", "12077": "01743280384", "12321": "01742828455", "12348": "01915182887", "12520": "01792008747", "12665": "01817796332", "13169": "01724003170", "13454": "01715089380", "13809": "01747299963", "13813": "01916309619", "14102": "01724305016", "14270": "01918685030", "14544": "01921829995", "15402": "01725347539", "15474": "01729338057", "16989": "01689535614", "17160": "01936537475", "18323": "01714810983", "18381": "01755790200", "18924": "01770512665", "19130": "001706-649965", "19758": "01930517899", "19911": "01782937630", "19914": "01766852126", "20036": "01616750412", "20093": "01755482363", "20347": "01927518531", "20467": "01931646157", "20660": "01612285203", "20670": "01718366906", "20806": "01922228459", "21174": "01931416268", "21217": "01914471949", "21626": "01750303140", "21874": "01928346720", "22249": "01779972068", "22305": "01736014081", "22633": "01904512471", "23594": "01812933614", "24034": "01754507878", "24240": "01817800203", "24298": "01798261048", "24365": "01608789990", "24469": "01974165702", "24639": "01846533598", "24841": "01302295697", "25148": "01786617729", "25175": "01875101173", "25213": "01865991943", "25348": "01908284555", "25395": "01917031664", "25489": "01723457460", "25490": "01778659162", "25586": "01753954513", "26672": "01892174687", "26700": "01932573212", "26910": "01753310729", "27307": "01623282994", "27368": "01612477686", "27438": "01770077556", "27454": "01728141053", "27542": "01968300613", "27581": "01726479472", "27816": "01841978929", "28041": "01715840520", "28089": "01775163145", "28167": "01777854279", "28261": "01746469066", "28416": "01792805091", "28552": "01872034378", "28662": "01931529030", "28723": "01729554119", "28804": "01932545632", "28859": "01987593982", "29122": "01753775677", "29207": "01762978570", "29236": "01910053501", "29335": "01602316045", "29680": "01849788939", "29742": "01301384798", "30163": "01738336148", "30474": "01727773039", "30622": "01876656253", "30663": "01738705341", "30839": "01761340224", "30858": "01786612404", "30976": "01979201246", "30999": "01628886082", "31281": "01783417276", "31576": "01786397440", "31716": "01742270395", "31869": "01603249539", "31912": "01948380031", "31922": "01998574260", "32077": "01950883435", "32078": "01763713319", "32484": "01760051251", "32485": "01917387527", "32634": "01773783415", "32700": "01721144424", "32756": "01920833541", "32797": "01644393879", "32845": "01939000431", "32891": "01736218458", "32931": "01914473955", "33020": "01983583237", "33079": "01853979040", "33125": "01645880858", "33206": "01853621597", "33229": "01647819578", "33440": "01889046745", "33519": "01950145575", "33607": "01753633163", "33673": "01771126243", "33850": "01719936653", "33938": "01875015399", "33954": "01943948153", "33989": "01798733741", "34057": "01815417558", "34367": "01637204581", "34402": "01718293843", "34627": "01985808579", "35770": "01771939933", "35842": "01930161848", "35923": "01778587810", "35950": "01716465299", "36030": "01755393710", "36572": "01794241222", "36685": "01780646209", "36701": "01885332609", "36786": "01622168012", "36796": "01314374825", "36917": "01918358428", "37117": "01913108928", "37299": "01991279190", "37544": "01849677639", "37659": "01990074997", "37667": "01790782756", "37692": "01783288757", "37750": "01966972353", "38757": "01704666370", "38922": "01956568464", "39110": "01911028801", "39340": "01867719554", "40570": "01816779125", "41146": "01740100632", "41326": "01932586678", "41747": "01613984069", "41827": "01714430423", "41988": "01811542381", "42045": "01920676208", "42079": "01780231710", "42188": "01982002632", "42327": "01731505736", "42517": "01771996066", "42536": "01628004950", "42562": "01785344313", "42681": "01811387071", "42727": "01821476948", "42735": "01323068684", "42849": "01968689877", "42931": "01851550699", "42960": "01914381729", "43008": "01727641448", "43081": "01787714849", "43151": "01756459988", "43156": "01714335641", "43212": "01816829877", "43400": "01978510967", "43498": "01996163483", "43570": "01618964157", "43757": "01887974607", "43937": "01777401017", "43966": "01617167250", "44034": "01872148293", "44050": "01747197002", "44192": "01317261001", "46680": "01641671093", "46700": "01727274616", "46715": "01621272999", "46776": "01760941161", "47040": "01729960813", "47076": "01571038737", "47406": "01715854472", "47430": "01679307305", "47608": "01333411919", "48753": "01720244687", "48835": "01408894825", "48871": "01718422256", "48917": "01759581906", "49024": "01990756321", "49175": "01973657274", "49189": "01829756312", "49310": "01936709819", "49416": "01936684914", "49556": "01956997243", "49864": "01940572185", "50344": "01305275987", "50473": "01953896483", "50535": "01616994804", "50548": "01736188122", "50709": "01602235488", "50879": "01925475556", "50888": "01568463945", "50943": "01619753132", "51218": "01912033917", "51385": "01889777065", "51516": "01324492348", "51531": "01757483293", "51625": "01767074075", "51977": "01730468763", "52037": "01726922780", "52057": "01609848465", "52152": "01648290779", "52169": "01602967627", "52178": "01624209852", "52283": "01580560709", "52481": "01616175017", "52492": "01876488514", "52513": "01745891436", "52632": "01627106035", "52639": "01730204310", "52651": "01700974785", "53777": "01741172432", "53847": "01792503533", "53922": "01623463805", "54947": "01902442982", "54956": "01771184057", "54969": "01721644521", "55079": "01620101643", "55084": "01322436947", "55127": "01771284724", "55157": "01787363535", "55360": "01872063063", "55554": "01755739403", "55932": "01626362704", "56028": "01840720977", "65328": "01612100623", "66366": "01304390600", "67282": "01407038012", "67326": "01822682330", "67453": "01781942291", "67456": "01753644873", "67574": "01316214859", "67620": "01732131949", "69122": "01831684662", "69872": NaN, "71388": "01832748949", "759": "01978787727", "902": "01924932695", "1148": "01920158068", "1374": "01726023130", "1661": "01816282719", "2116": "01877372596", "2249": "01725003312", "4070": "01725062498", "5758": "01729813554", "6126": "01719217238", "6482": "01955136212", "6502": "01718454896", "6785": "01929100146", "6866": "01710928469", "6950": "01746465176", "7301": "01305598486", "7517": "01988930780", "7808": "01727765175", "8174": "01734427328", "8194": "01921518298", "8478": "01937273602", "8595": "01911082209", "8654": "01710169467", "9041": "01917805858", "9130": "01912810383", "9315": "01760774753", "9547": "01995586618", "9699": "01939526179", "10540": "01719891783", "10800": "01918919767", "11317": "01740256992", "11503": "01638770905", "11582": "01982558503", "11719": "01915711123", "11760": "01911061166", "12034": "01319897221", "12526": "01751193303", "12604": "01301804585", "12618": "01850864129", "13166": "01817097223", "13313": "01921409339", "14096": "01734569218", "14268": "01612929582", "15086": "01715484626", "15100": "01814337566", "15647": "01757793109", "16023": "01739145753", "16054": "01865724991", "16521": "01712374388", "16687": "01763731631", "16794": "01632777514", "17008": "01747999973", "17280": "01733455632", "17357": "01736596432", "17550": "01723371382", "17734": "01724804244", "17779": "01721357541", "17991": "01931447030", "18145": "01880799024", "18599": "01797808290", "18709": "01610679813", "18928": "01813799803", "19095": "01872669010", "19946": NaN, "20227": "01849599776", "20441": "01958408986", "20446": "01615118824", "20631": "01930782993", "20655": "01638107321", "20726": "01797004681", "20839": "01715260493", "21949": "01751062890", "22422": "01612123269", "22441": "01777008086", "22456": "01986837138", "23424": "01746977144", "23550": "01768442978", "24028": "01738859648", "24289": "01647152671", "24411": "01939226454", "24574": "01400823137", "24580": "01837303141", "24601": "01731314021", "24742": "01929512504", "24981": "01949245732", "25135": "01619474241", "25150": "01918535064", "25158": "01306425349", "25193": "01718582397", "25269": "01773976875", "25277": "01895428244", "25358": "01815703883", "25375": "01729983738", "25609": "01932395153", "25753": "01829517628", "25957": "01810224676", "26929": "01966362616", "26969": "01760994123", "27041": "01912473790", "27053": "01817092302", "27161": "01738744770", "27472": "01726236148", "27556": "01743644189", "27615": "01733101595", "27644": "01868907890", "27794": "01303239106", "27815": "01766292243", "27899": "01973361510", "27907": "01817613410", "27972": "01792401356", "28118": "01782819683", "28323": "01912933830", "28451": "01789187721", "28528": "01787190984", "28568": "01714980698", "28747": "01645889282", "28769": "01736563670", "29120": "01403707279", "29151": "01825914544", "29245": "01761200980", "29259": "01687621046", "29405": "01992573614", "29425": "01925687312", "29608": "01812844430", "29686": "01738317189", "29791": "01611929040", "29913": "01956534763", "30166": "01712483378", "30588": "01319323295", "30609": "01614434849", "30650": "01712026299", "30722": "01791193954", "30734": "01757606080", "30886": "01305021151", "31250": "01308625227", "31415": "01875031002", "31458": "01717838006", "31507": "01608794364", "31588": "01823219515", "31624": "01642051508", "31743": "01870291684", "31844": "01843138850", "31877": "01741735320", "31902": "01935870618", "31958": "01602568339", "32134": "01917191059", "32188": "01843112040", "32277": "01967603279", "32314": "01764745540", "32322": "01307984767", "32413": "01625349516", "32452": "01778659162", "32472": "01687336035", "32513": "01620507100", "32614": "01925651365", "32644": "01712945528", "32848": "01912533157", "32853": "01825199061", "32875": "01965094262", "32939": "01644224248", "32947": "01971909499", "33013": "01715262078", "33228": "01722139364", "33231": "01948369535", "33278": "01845668908", "33339": "01708051491", "33374": "01619884069", "33506": "01308849515", "33553": "01756147666", "33595": "01739592893", "33675": "01739022392", "33727": "01727141288", "33749": "01628925759", "33794": "01617410560", "34004": "01872384217", "34091": "01609342315", "34316": "01957695025", "34372": "01984919677", "34389": "01639821363", "34461": "01918196464", "34703": "01409677224", "36034": "01840186252", "36597": "01859568078", "36643": "01837321791", "36648": "01913496049", "36651": "01624113990", "36705": "01864231028", "37007": "01832703460", "37043": "01760020310", "37069": "01751527229", "37070": "01751527229", "37173": "01918829899", "37198": "01886584571", "37237": "01747161283", "37243": "01799375276", "37342": "01734899400", "37362": "01783192452", "37371": "01859993827", "37621": "01959331375", "37753": "01891792908", "38809": "01915151025", "38986": "01604019041", "39192": "01865100621", "39271": "01733795858", "39404": "01717036234", "40582": "01711936239", "40618": "01771834394", "40628": "01783200956", "40644": "01884692143", "40699": "01989717172", "40880": "01735181276", "40934": "01308757692", "40942": "01913851579", "41031": "01638636197", "41356": "01611903972", "41452": "01923560706", "41505": "01911304967", "41524": "01937293770", "41562": "01919995799", "42072": "01914941629", "42086": "01775583784", "42273": "01792169459", "42565": "01948269437", "42937": "01726675998", "42938": "01748098518", "43121": "01519610592", "43123": "01889378524", "43461": "01300316871", "43753": "01829374126", "43783": "01957609320", "43916": "01928185251", "44180": "01824447753", "44213": "01730473112", "46775": "01603464661", "46794": "01724403234", "47183": "01892796527", "47473": "01953912454", "47487": "01309776450", "47503": "01883221658", "48762": "01307768839", "49068": "01738787915", "49069": "01608219940", "49125": "01914649443", "49154": "01982272999", "49180": "01833225282", "49402": "01879113348", "49699": "01614677894", "49751": "01617371736", "49907": "01860313336", "50093": "01736407612", "50708": "01832442250", "50906": "01909725733", "50915": "01775275287", "51052": "01789681551", "51345": "01611913664", "51601": "01314525135", "51778": "01815483234", "52047": "01746528203", "52136": "01724576476", "52255": "01913869431", "52508": "01876987499", "52666": "01916293493", "53796": "01727538794", "54960": "01517020310", "54966": "01911301343", "55318": "01757796992", "55330": "01679011227", "55367": "01987977761", "55390": "01607110143", "55695": "01602175773", "55744": "01882068670", "55794": "01333825085", "55957": "01869001410", "66949": "01641102819", "67315": "01770160326", "358": "01928631075", "375": "01944717676", "669": "01918341444", "1335": "01747103198", "2681": "01604301255", "5204": "01747892723", "5666": "01721303399", "5814": "01728796875", "6090": "01924107718", "6376": "01736897161", "6379": "01917473829", "7190": "01915860779", "7535": "01731718826", "7886": "01626968656", "7887": "01870839461", "8122": "01922557995", "8301": "01712855431", "8385": "01725429633", "8414": "01910613440", "9519": "01920132710", "9798": "01840472677", "9830": "01720605644", "10104": "01716522965", "10614": "01783614122", "10946": "01912995237", "10985": "01717700105", "11535": "01965163779", "11668": "01911561567", "11933": "01740953045", "12309": "01619116099", "12375": "01915007175", "13377": "01732600611", "13583": "01763767271", "13893": "01707316131", "14485": "01636922537", "14579": "01706942174", "15245": "01627383963", "16254": "01727833015", "16390": "01837663371", "16443": "01852104122", "16466": "01863326872", "17013": "01914479257", "17326": "01976103691", "17441": "01714422030", "17590": "01744833216", "17683": "01610457470", "18228": "01756977893", "18371": "01717228878", "19121": "01712400498", "19437": "01839404068", "19726": "01763624331", "19789": "01720878479", "20046": "01749935620", "20382": "01966765157", "20406": "01741650301", "20486": "01924315699", "20905": "01729260392", "21036": "01949256267", "21237": "01959527251", "21435": "01787392217", "21888": "01731213530", "22095": "01639049468", "22176": "01960358452", "22318": "01866857676", "22557": "01643395858", "22677": "01816466606", "22854": "01789111344", "22898": "01740767633", "23086": "01721115713", "23167": "01751739173", "23183": "01720817304", "23205": "01813125935", "23286": "01819874452", "23359": "01959185176", "23868": "01834216905", "24092": "01937932022", "24103": "01725427130", "24187": "01820124622", "24457": "01817222526", "24745": "01647840341", "24849": "01733798162", "25302": "01744368789", "25462": "01711662063", "25728": "01715384039", "26167": "01612264926", "26516": "01893847552", "26716": "01580904458", "27137": "01816587053", "27380": "01701810961", "27512": "01862760127", "27629": "01716832490", "27645": "01953664677", "27655": "01821265821", "28007": "01939251520", "28085": "01996133657", "28325": "01612300167", "28679": "01723875180", "28710": "01918723095", "28957": "01724192172", "29165": "01777208619", "29385": "01758204328", "29408": "01747488907", "29464": "01611755984", "29561": "01922547900", "29625": "01868494785", "29713": "01318729274", "29723": "01984535197", "30046": "01602415670", "30105": "01755906798", "30136": "01893329823", "30236": "01956137992", "30399": "01776063110", "30483": "01645058489", "30505": "01308466006", "30513": "01983341713", "30640": "01628086064", "30780": "01736198463", "30840": "01761340224", "30968": "01613942696", "31247": "01710600972", "31305": "01719674927", "31307": "01790343585", "31313": "01942792969", "31391": "01821505073", "31402": "01869199997", "31472": "01732274096", "31525": "01935079456", "31548": "01814847479", "31827": "01648736534", "32012": "01937304947", "32106": "01613638527", "32382": "01613737919", "32447": "01915031718", "32462": "01876344198", "32690": "01765461071", "32708": "01324623545", "33050": "01919654315", "33120": "01845270497", "33256": "01825377306", "33276": "01762293633", "33365": "01967430595", "33475": "01916065416", "33622": "01637229275", "33650": "01765317628", "33778": "01716612861", "33810": "01732628706", "33819": "01859094759", "33959": "01905812646", "34320": "01775976280", "34390": "01940257231", "34514": "01746551761", "34675": "01618327310", "34702": "01929428663", "35769": "01714755565", "35795": "01401051901", "35820": "01993975388", "35833": "01947959106", "36382": "01911968165", "36599": "01703842268", "36633": "01980666735", "36650": "01321103549", "36818": "01603763873", "37052": "01600157703", "37107": "01741476071", "37126": "01748942466", "37159": "01834242894", "37172": "01687768914", "37673": "01980876201", "38780": "01728300227", "38797": "01739473197", "38803": "01795206632", "38864": "01823571626", "38944": "01963025320", "38956": "01323829962", "39191": "01725064382", "40620": "01310991024", "40821": "01745303657", "40884": "01710113571", "41012": "01617280062", "41082": "01617657986", "41135": "01726986113", "41469": "01748195806", "41648": "01934667591", "41829": "01860973138", "41920": "01959368863", "42009": "01933469813", "42013": "01889109756", "42193": "01345285352", "42248": "01710897041", "42298": "01948847958", "42388": "01931604239", "42470": "01930880724", "42479": "01911026601", "42555": "01870127696", "42668": "01863848267", "42683": "01912141520", "42756": "01752101524", "42758": "016137071", "42859": "01924542439", "42966": "01818206401", "42989": "01798498814", "43064": "01400236120", "43213": "01816002351", "43340": "01832475844", "43473": "01677555474", "43539": "01718909331", "44224": "01735486441", "46807": "01606579662", "46856": "01300142062", "46914": "01763784746", "47093": "01602156711", "47504": "01753488706", "48955": "01675102911", "49004": "01624986895", "49168": "01746968372", "49263": "01608835903", "49378": "019559612156", "49587": "01710644996", "49787": "01976182070", "49848": "01307603387", "49949": "01911995852", "50022": "01700922959", "50382": "01954859136", "51079": "01925961915", "51405": "01936523564", "51503": "01604539673", "51588": "01830643034", "51614": "01615987911", "51790": "01684938753", "51821": "01986384021", "51940": "01996237158", "52124": "01612461869", "52426": "01972242301", "52661": "01609254441", "53733": "01775722136", "55012": "01940392799", "55215": "01736988778", "55465": "01638061284", "55500": "01999761013", "55551": "01788529155", "56071": "01795670603", "58380": "01615470253", "59550": "01932536628", "64648": "01909487259", "64726": "01303085540", "64839": "01316424687", "65178": "01923693721", "65304": "01892177313", "65503": "01969400891", "65530": "01839123244", "65672": "0188246260", "65820": "01636582497", "66126": "01319153741", "66269": "01335364845", "66480": "01765819011", "66769": "01709698516", "66961": "01747786360", "66983": "01748927851", "67121": "01857728476", "67241": "01931186543", "67441": "01608546881", "67522": "01314016199", "67863": "01611063050", "67883": "01302444304", "68239": "01874070664", "68587": "01792755731", "68823": "0184736528", "69180": "01409478580", "69252": "01829413407", "69612": "01933313301", "69916": "01747176592", "69940": "01733043539", "70468": "01617450071", "70618": "01636665282", "71392": "01826587230", "619": "01724048247", "1475": "01725361698", "3301": "01921008612", "7318": "01916106363", "8471": "01762576993", "9623": "01811323393", "9844": "01876079817", "10916": "01919799950", "12314": "01818033185", "14634": "01815806665", "14737": "01686385007", "16759": "01854177540", "16786": "01817670551", "18217": "01638221539", "19453": "01824839698", "19926": "01611657848", "20055": "01942999768", "20316": "01747954317", "21105": "01910228267", "24571": "01999977092", "25097": "01737191908", "27465": "01723989541", "27498": "01321898010", "27673": "01777369343", "29778": "01609847762", "30844": "01608754945", "31162": "01989091495", "32133": "01784760715", "32281": "01995635894", "33156": "01613997615", "33172": "01735750476", "33828": "01773957333", "36565": "01840159662", "36649": "01923225533", "36746": "01781731490", "36821": "01618472357", "37627": "01743861228", "37638": "01909989113", "38798": "01977010485", "42215": "01977115657", "47382": "01614856386", "47403": "01568178551", "50770": "01838127858", "51909": "01791102049", "52185": "01931350359", "55011": "01540546988", "64732": "01998041122", "65280": "01600751448", "67300": "01690162662", "88": "01917602875", "710": "01724956667", "836": "01639304282", "956": "01917897549", "1486": "01317087771", "1603": "01865037261", "1637": "01824432650", "1668": "01766035477", "2064": "01747312583", "2111": "01550500068", "2144": "01740114903", "2259": "01850903459", "2542": "01991475407", "2567": "01936076814", "3139": "01720629501", "3461": "01715288864", "4370": "01912673797", "4567": "01930047049", "5132": "01964659519", "5364": "01811315533", "5466": "01714917053", "6097": "01521238533", "6530": "01923179427", "6678": "01735518512", "7037": "01814917391", "7256": "01818237467", "7419": "01608747721", "7669": "01816166912", "8289": "01735156139", "8330": "01787933275", "8390": "01725714136", "8407": "01784377739", "8433": "01734127055", "8657": "01717795194", "8853": "01703005640", "8937": "01912600226", "8960": "01580542813", "9867": "01737930444", "9960": "01920743033", "10361": "01724690166", "10824": "01942567571", "10885": "01749254021", "10954": "01988253407", "11094": "01989963845", "11355": "01723794959", "11439": "01933579849", "11470": "01920328644", "11521": "01711349831", "11573": "01764382868", "12110": "01794092084", "12197": "01882694125", "12315": "01633157094", "12442": "01729529814", "12536": "01723232586", "12602": "01761273940", "12761": "01962810605", "13297": "01716781367", "13336": "01944427257", "13500": "01768481949", "13547": "01601692989", "13629": "01742646270", "13733": "01770781097", "13817": "01950123787", "13872": "01746437333", "13902": "01719217427", "14101": "01951347330", "14545": "01745999606", "14834": "01931606851", "14885": "01914311843", "15008": "01400439731", "15243": "01718737414", "15719": "01940205445", "16393": "01770202282", "16493": "01938106819", "16525": "01744743043", "16965": "01924811953", "16985": "01945743605", "17173": "01914879266", "17181": "01921573298", "17195": "01915793181", "17301": "01903824098", "17494": "01815555660", "17558": "01863501682", "17829": "01913964674", "17910": "01836673575", "17959": "01617049375", "18093": "01767399607", "18827": "01773147257", "19865": "01842519008", "19893": "01627163207", "20318": "01918673867", "20386": "01955727357", "21107": "01735681671", "21272": "01774971958", "21289": "01737920306", "21319": "01985102629", "21471": "01771108606", "21547": "01723592868", "22235": "01726327961", "22357": "01638812303", "22458": "01727432556", "22855": "01729938426", "22928": "01708410412", "22943": "01729641232", "23098": "01918088909", "23102": "01799594202", "23267": "01917254718", "23408": "01326776671", "23633": "01726967868", "24461": "01718250026", "24548": "01720361710", "24847": "01763083591", "26185": "01758410173", "26404": "01715293529", "26634": "01722873982", "26655": "01756144215", "26788": "01943670032", "26852": "01611908899", "26906": "01318525737", "27068": "01864003836", "27192": "01906965342", "27278": "01711841543", "27293": "01878600572", "27424": "01643869060", "27798": "01305462510", "28247": "01934301366", "29089": "01611613918", "29106": "01850840001", "29131": "01778545402", "29599": "01890840899", "29814": "01964655373", "29983": "01753343927", "30075": "01920385133", "30470": "01671770660", "30471": "01875533502", "30566": "01988556770", "30713": "01686931601", "30754": "01724510276", "30777": "01950977911", "30826": "01983758426", "30893": "01553379192", "30933": "01795241770", "31107": "01864654152", "31199": "01620618899", "31295": "01961747693", "31369": "01639063481", "31398": "01632515828", "31448": "01643970640", "31450": "01934614673", "31540": "01730291909", "31803": "01715575694", "32164": "01319746510", "32196": "01911061943", "32450": "01971574418", "32561": "01752453508", "32661": "01741515848", "33057": "01866755500", "33337": "01409652642", "33668": "01760125366", "33906": "01936209420", "33911": "01603640687", "33948": "01893274878", "34049": "01861978511", "34296": "01866282983", "34688": "01746858972", "34698": "01728199602", "36175": "01834753601", "36693": "01934204963", "36702": "01865206689", "36982": "01745157989", "36995": "01799209625", "37003": "01952237784", "39440": "01753331358", "39502": "01821372698", "40544": "01406238311", "40608": "01602732353", "40722": "01891782327", "40937": "01732656641", "40947": "01995412117", "41025": "01716294782", "41338": "01629856418", "41743": "01999234103", "42069": "01907723579", "42424": "01309191084", "42631": "01781420139", "42826": "01642628683", "42889": "01884921225", "43075": "01753720761", "43421": "01720451092", "43947": "01925224543", "44394": "01708374063", "46727": "01777993186", "46877": "01721878887", "47276": "01715493818", "47639": "01922450361", "48779": "01921223086", "48963": "01533284124", "49300": "01743379540", "49774": "01767820562", "49971": "01685520344", "50025": "01676991776", "50252": "01915404219", "50625": "01942719000", "50663": "01765556384", "50836": "01874761274", "51044": "01325235392", "51787": "01753380781", "51869": "01609060303", "51962": "01722594403", "52138": "01910707287", "52237": "01792005284", "52285": "01870902296", "52344": "01608900970", "53700": "01746961756", "55282": "01906718035", "55292": "01784208654", "60575": "01714881833", "64781": "01891469622", "65200": "01321695037", "65494": "01994746132", "66171": "01763309151", "66915": "01778550105", "68507": "01325340719", "69280": "01316306832", "69408": "01778545402", "70136": "01684234337", "2214": "01960378949", "2738": "01912603935", "3045": "01711780565", "3680": "01910091292", "4658": "01913489165", "7586": "01885081516", "7898": "01964450682", "8156": "01788797303", "8897": "01912607878", "9188": "01927468283", "9732": "01916284374", "10562": "01648820465", "11945": "01925638411", "12717": "01829778869", "13434": "01781696375", "13707": "01762332133", "13879": "01917578278", "13899": "01731541469", "14179": "01719991724", "14832": "01943018860", "15437": "01843518120", "16462": "01606375519", "16663": "01717987894", "17518": "01938793837", "18487": "01728823578", "18697": "01939112320", "19064": "01938188616", "20405": "01626266650", "20447": "01715369673", "20788": "01740550392", "21227": "01754053734", "21244": "01690199813", "21749": "01749235858", "22013": "01936104013", "22150": "01923503124", "22601": "01676919740", "22794": "01715784058", "23150": "01922020030", "23308": "01727896083", "23318": "01737352889", "23369": "01929300758", "23688": "01767946266", "25081": "01918731812", "25173": "01303742783", "25311": "01681058615", "25371": "01626861184", "25571": "01717479223", "26753": "01886608021", "27032": "01830428451", "27045": "01911224160", "27309": "01720559897", "27866": "01619381070", "28090": "01724832498", "28240": "01846203657", "29714": "01741788441", "30003": "01985258720", "30102": "01745471255", "30515": "01812038326", "30658": "01894274484", "31594": "01619740502", "31772": "01977645414", "31878": "01867812484", "32047": "01647224352", "32139": "01937991216", "32586": "01726872487", "33085": "01757388998", "33363": "01967430595", "33395": "01717282925", "33418": "01754872897", "33474": "01631010660", "33493": "01893765480", "33697": "01608861274", "33824": "01934010698", "33889": "01939253818", "34097": "01616101534", "34221": "01855429313", "34654": "01314333036", "35785": "01716132810", "36101": "01710790521", "36118": "01921006938", "36665": "01930147431", "36778": "01956513677", "36996": "01777601969", "37113": "01815715084", "38835": "01811222938", "39092": "01781224099", "39182": "01765680869", "39365": "01775866595", "39415": "01916878889", "40579": "01672841171", "40588": "01815260383", "40891": "01677109954", "41079": "01725991357", "41551": "01920491377", "41724": "01681608414", "41842": "01848167625", "41909": "01818392086", "41964": "01749404445", "42036": "01712299242", "42096": "01606179621", "42189": "01984646557", "42301": "01924316095", "42425": "01936699845", "42432": "01305677834", "42625": "01628348411", "42676": "01824573794", "42677": "01710186095", "42927": "01730540302", "42928": "01930103320", "42963": "01889432965", "43161": "01968565420", "43171": "01762941189", "43199": "01649121651", "43253": "01799655594", "43476": "01796455540", "43478": "01774927164", "43535": "01929436265", "43566": "01640621543", "43946": "01929539823", "44164": "01874695333", "46800": "01611414115", "46862": "01911987360", "47089": "01814421659", "47156": "01725227582", "47410": "01715849583", "47423": "01600179164", "47620": "01648184945", "47628": "01317452018", "48827": "01948872158", "48953": "01675102911", "48957": "01798658234", "49060": "01767741250", "49078": "01733303780", "49083": "01898354249", "49115": "01521433386", "49195": "01732850971", "49254": "01406168424", "49341": "01619793170", "49435": "01708394539", "49467": "01794610679", "49469": "01971861986", "49607": "01609438252", "49711": "01736614834", "49767": "01790627978", "49834": "01762999451", "50024": "01986734549", "50037": "01712483378", "50122": "01760845621", "50304": "01794727349", "50519": "01733518066", "50571": "01977739833", "50632": "01312605369", "50674": "01763955268", "50719": "01990484022", "50873": "01930195072", "51054": "01738155108", "51107": "01924315279", "51154": "01636944765", "51173": "01860828002", "51400": "01580312735", "51467": "01885806466", "51634": "01778198840", "51679": "01878396807", "51750": "01758927793", "51888": "01966653036", "51936": "01722114147", "52002": "01404661545", "52033": "01737123339", "52042": "01955318822", "52090": "01913420053", "52254": "01628037489", "52257": "01766489383", "52418": "01718234539", "52638": "01885141218", "53665": "01642714487", "53667": "01752451022", "53747": "01791022368", "53791": "01934296027", "53809": "01854975395", "53817": "01991634677", "54958": "01909514675", "55317": "01780501480", "55524": "01714428239", "55631": "01585097953", "55817": "01331171362", "55865": "01987409753", "58360": "01609322201", "58440": "01521700443", "64678": "01642922651", "64687": "01776747140", "64713": "01983070248", "64748": "01602594404", "64797": "01732745798", "64801": "01821491585", "64903": "01751596797", "65033": "01611950709", "65190": "01877244254", "65398": "01627136402", "65467": "01752829268", "65517": "01947811509", "65555": "01834114942", "65599": "01966816759", "65626": "01733785157", "65646": "01307447746", "65650": "01754125578", "65661": "01756920816", "65683": "01743545646", "65713": "01871810892", "65739": "01916511731", "65742": "01612161143", "65749": "01717412189", "65862": "01788434742", "65866": "01624986895", "65884": "01920571615", "65923": "01968658176", "65926": "01955282529", "65939": "01610192916", "65942": "01761400011", "65978": "01737578256", "66063": "01312814713", "66191": "01916624610", "66205": "01757597661", "66219": "01736242546", "66287": "01906044809", "66290": "01888544607", "66322": "01966723373", "66363": "01834817488", "66367": "01402485522", "66389": "01821220184", "66395": "01869455808", "66516": "01859410518", "66583": "01733744921", "66598": "01795943115", "66701": "01988369945", "66709": "01511790781", "66757": "01766292263", "66773": "01739857209", "66810": "01602579258", "66850": "01946287196", "66868": "01896152892", "66978": "01924231734", "67073": "01317563435", "67193": "01770125804", "67225": "01768986421", "67307": "01906503692", "67318": "01467938634", "67366": "01817210552", "67406": "01777626297", "67414": "01624739840", "67434": "01606494140", "67466": "01715686487", "67517": "01909568306", "67528": "01627085707", "67563": "01950169725", "67619": "01721370374", "67662": "01990338376", "67806": "01851009795", "67903": "01715439842", "67924": "01925813279", "67958": "01853448027", "68048": "01646171383", "68058": "01959836020", "68099": "01863825219", "68115": "01997820967", "68158": "01712447330", "68184": "01905992646", "68185": NaN, "68202": "01618307860", "68274": "01920611133", "68359": "01883621549", "68391": "01982892804", "68395": "01725468524", "68408": "01917850862", "68419": "01758943723", "68444": NaN, "68484": "01872439947", "68499": "01984636954", "68501": "01728414144", "68581": "01950394542", "68595": "01914975737", "68598": "01614600117", "68651": NaN, "68700": "01600157912", "68708": "01933818724", "68781": "01755746287", "68920": "01935701825", "68983": "01619425922", "69003": "01933001859", "69029": "01920771204", "69037": "01400829508", "69057": NaN, "69084": "01719138382", "69086": "01722866056", "69097": "01783462231", "69239": "01931726075", "69315": "01985025112", "69429": "01930183491", "69497": "01739876670", "69504": "01742134373", "69535": "01308387406", "69565": "01718683259", "69601": "01888992023", "69701": "01613558182", "69719": "01850310014", "69764": "01304306268", "69773": "01748468284", "69812": "01313970274", "69815": "01880750309", "69857": "01744555936", "69864": "01825904141", "69883": "01765079309", "69965": "01917087592", "70056": "01319424878", "70126": "01796586288", "70164": "01772403045", "70235": "01869832412", "70291": "01798176761", "70296": "01319898547", "70306": "01796670661", "70313": "01720275632", "70376": "01766414884", "70386": "01920885650", "70445": "01619413014", "70457": "01631261942", "70489": "01840810225", "70490": "01745868333", "70529": "01716185368", "70563": "01629395294", "70564": "01690103712", "70579": "01885622656", "70582": "01874645456", "70590": "01716585102", "70617": "01636665282", "70678": "01727547002", "70691": "01787380403", "70758": "01684756056", "70828": "01621174795", "70866": "01941981690", "70908": "01777465987", "71407": "01704621421", "940": "01915878688", "1001": "01911042459", "1108": "01884966003", "5150": "01721928485", "5633": "01920412621", "6270": "01836693649", "6650": "01719911668", "6814": "01750987872", "10317": "01967218890", "10600": "01947121815", "11911": "01703965797", "14893": "01984537130", "15382": "01746769001", "16423": "01816552383", "19557": "01722172013", "20407": "01883373418", "20699": "01621667420", "21269": "01608098248", "23878": "01676733738", "25944": "01890120626", "26694": "01968663135", "26714": "01888751303", "27923": "01923899695", "29342": "01823746445", "29711": "01638221537", "29776": "01736879195", "29782": "01861539760", "30103": "01305878669", "30813": "01752302989", "30874": "01995670287", "30969": "01797409717", "31111": "01756171753", "31452": "01954936947", "31874": "01915334242", "32489": "01762801635", "32621": "01817242279", "32825": "01305924445", "33264": "01301261510", "33543": "01866569443", "34348": "01735003532", "36631": "01780389036", "36842": "01972710929", "36968": "01784236393", "37095": "01732142710", "37180": "01701506245", "37222": "01836884418", "38795": "01733635878", "38915": "01886584350", "38976": "01602144047", "39104": "01761707918", "39283": "01822102939", "39312": "01834872435", "40578": "01965053207", "42469": "01317555275", "43944": "01754440130", "46702": "01792305560", "46982": "01793214687", "47235": "01744654311", "47331": "01789834994", "47686": "01870939776", "48928": "01758777272", "50741": "01601002396", "50969": "01675024857", "50997": "01821643787", "51001": "01906882287", "51151": "01775290079", "51251": "01600983210", "51984": "01614190495", "52364": "01986846765", "53913": "01612545145", "54982": "01316345615", "55246": "01727103034", "55372": "01983340325", "55927": "01916171044", "59540": "01742062868", "64774": "01914200722", "65323": "01868028176", "65481": "01745144651", "66355": "01616246961", "66582": "01774498639", "66798": "01916833036", "67021": "01795542513", "67155": "01312737138", "67259": "01580812434", "67323": "01783985230", "67475": "01648025221", "67569": "01764311868", "67755": "01628089844", "67870": "01404656964", "68044": "01606685102", "68377": "01812147596", "68703": "01825043630", "68941": "01933372027", "69125": "01314556170", "69437": "01627150427", "69534": "01952986296", "69575": "01838174310", "70240": "01828402738", "70483": "01719996667", "1017": "01914304718", "3679": "01931605820", "4779": "01814241550", "6514": "01747199743", "6645": "01821415515", "8159": "01712310565", "14886": "01767548737", "19398": "01787107419", "20414": "01963871620", "21722": "01744370437", "21882": "01722659823", "23724": "01915147149", "23761": "01317471185", "24829": "01751848288", "26620": "01617303023", "28681": "01825901981", "29321": "01836054941", "31646": "01733380677", "32973": "01856336639", "33032": "01310901941", "33051": "01867034858", "33153": "01785846642", "33589": "01932981195", "33672": "01628766761", "33677": "01874142526", "34088": "01632915712", "35815": "01786693555", "36589": "01908012458", "36591": "01875264678", "37465": "01863293408", "38890": "01718674073", "38897": "01971365635", "38905": "01753739809", "38935": "01774566720", "39074": "01736556756", "40733": "01660102945", "41358": "01738062731", "41460": "01951778545", "42012": "01863404139", "42074": "01972336951", "42657": "01929343595", "44181": "01780083135", "47272": "01628527723", "49326": "01706932237", "49492": "01870264902", "49918": "01608845131", "50196": "01818915690", "50351": "01792356073", "50797": "01629042985", "50861": "01879197766", "50877": "01842563213", "51133": "01793391392", "51398": "01918112682", "51715": "01937870340", "54937": "01910570479", "55193": "01773263990", "55202": "01790975714", "55331": "01738915173", "55350": "01878993858", "55483": "01627241215", "55884": "01734793940", "55939": "01839604809", "55973": "01790589851", "65061": "01306974010", "65306": "01782195188", "66160": "01731687953", "66272": "01757943671", "66368": "01797008496", "66378": "01753254694", "66466": "01812675897", "66842": "01953845290", "66909": "01616768406", "66932": "01321741524", "67164": "01815389826", "67271": "01634511042", "67499": "01870783273", "67600": "01617080476", "67772": "01776567907", "67823": "01611616986", "67889": "01842711800", "68596": "01602229679", "68745": "01917853432", "69022": "01774977665", "69387": "01923075014", "69607": "01829734345", "69650": "01964060573", "69679": "01813750640", "69897": "01775866804", "69957": "01975603566", "69962": "01756126720", "70020": "01963371591", "70127": "01747636469", "70387": "01861868279", "70500": "01935438659", "70667": "01714490430", "1157": "01920408825", "1828": "01916560964", "2036": "01914194455", "2231": "01718363101", "2286": "01912069361", "2332": "01734188851", "3747": "01618274174", "3757": "01724736323", "3767": "01714675465", "4427": "01683428200", "5770": "01747092440", "6021": "01721906477", "7446": "01756332831", "8391": "01934250253", "8632": "01918716723", "8724": "01535415717", "8887": "01715240863", "8983": "01750719771", "9062": "01707903236", "9169": "01750178940", "9564": "01610389679", "9803": "01623461120", "10216": "01568332702", "10531": "01834753826", "10532": "01609334100", "10987": "01716803512", "11667": "01728554963", "11749": "01911360581", "11827": "01730218483", "12209": "01736664500", "12235": "01728986294", "12606": "01929538696", "12674": "01739259349", "13173": "01715160015", "13992": "01766936932", "14084": "01955141301", "14094": "01745728530", "14151": "01731513916", "14292": "01912913217", "14565": "0178729666", "14626": "01400290065", "14988": "01949248867", "14990": "01632406137", "15180": "01927969982", "15710": "01320636028", "15773": "01762502478", "15815": "01921747708", "16513": "01916485037", "16547": "01629844214", "16674": "01759990119", "16847": "01914317441", "17263": "01976353644", "17650": "01748656736", "17660": "01838360695", "17714": "01708738765", "17747": "01727802109", "18322": "01940223829", "19174": "01914709136", "19206": "01878292370", "19471": "01933684619", "21179": "01717694858", "21755": "01815821948", "21876": "01714573912", "24208": "01817128692", "24530": "01700972423", "24912": "01830460644", "25407": "01733111826", "26275": "01765310056", "26676": "01679560406", "26699": "01633900555", "26802": "01937072974", "26887": "01521435023", "26959": "01736246428", "26992": "01840858876", "27088": "01936735865", "27170": "01836919424", "27367": "01707373444", "27795": "01641948165", "28015": "01317432184", "28272": "01710698122", "28317": "01700577926", "28333": "01995032974", "28448": "01744560269", "28544": "01910049090", "28854": "01761957531", "28926": "01614827552", "29396": "01768705648", "29539": "01626174663", "29587": "01814412116", "29693": "01621883956", "29971": "01953340094", "30518": "01628679631", "30717": "01611432667", "30729": "01405207454", "30994": "01971883449", "31196": "01606989625", "31273": "01886029145", "31706": "01797460754", "31777": "01721773445", "31786": "01771254811", "31901": "01939537437", "31908": "01926731042", "31951": "01614971463", "32761": "01913946852", "33067": "01927985332", "33138": "01300555863", "33336": "01642050757", "33391": "01930262875", "33465": "01943136076", "33466": "01985114099", "33515": "01918455044", "33572": "01601757668", "33653": "01710400191", "33663": "01724170699", "33835": "01823105442", "33963": "01812472520", "33994": "01611045679", "33996": "01870587352", "34104": "01742104893", "34396": "01304143364", "36050": "01712045548", "36147": "01703976806", "36602": "01943037925", "36719": "01571409751", "36733": "01979966967", "36979": "01883837060", "37013": "01778627064", "37078": "01828054384", "37430": "01742153174", "37446": "01728303721", "37710": "01728876085", "39082": "01745310035", "39135": "01625902485", "39498": "01926544798", "39539": "01718777489", "40692": "01878399905", "41115": "01749421648", "42112": "01775903368", "42136": "01812604500", "42211": "01689565837", "42280": "01703251790", "42809": "01725311310", "43193": "01744726267", "43423": "01787379240", "43480": "01981251934", "43484": "01811452923", "43503": "01909100938", "43693": NaN, "44053": "01703946091", "44553": "01820526987", "46792": "01850682895", "46816": "01942674901", "47010": "01815785260", "47115": "01799563177", "47584": "01714293381", "47613": "01713897560", "48738": "01933670506", "48807": "01916608742", "48828": "01316593547", "48909": "01925407539", "48912": "01731923101", "48937": "01724790944", "49006": "01642471715", "49097": "01785505566", "49295": NaN, "49417": "01312684914", "49479": "01648579681", "50039": "01712483378", "50236": "01787712642", "50307": "01926304844", "50373": "01797233926", "50486": "01331509497", "50628": "01975940699", "50835": "01811583443", "50931": "01986517926", "51175": "01942992316", "51203": "01853980614", "51315": "01735814244", "51565": "01991383128", "52165": "01918572575", "52249": "01872683160", "52250": "01902141324", "52365": "01779983531", "52490": "01746977144", "52649": "01316251495", "53694": "01321344653", "53808": "01776198243", "55032": "01319803138", "55268": "01400820513", "55607": "01321618053", "55757": "01770493233", "55929": "01789749914", "56151": "01724229223", "64600": "01705166566", "64665": "01713516461", "64755": "01627853975", "64834": "01767074381", "64902": "01782242637", "64962": "01921299833", "65067": "01931138687", "65138": "01757457989", "65192": "01863669996", "65215": "01842318634", "65244": NaN, "65288": "01799284282", "65444": "01918424224", "65500": "01715043748", "65524": "01974755797", "65592": "01954544620", "65642": "01831846570", "65787": "01764683943", "65844": "01601585556", "65873": "01632798790", "66030": "01735725868", "66082": "01733173303", "66236": "01722854652", "66339": "01533079810", "66634": "01986498840", "66993": NaN, "67015": "01790079441", "67084": "01760077177", "67347": "01307171840", "67401": "01614832139", "67455": "01840595266", "67602": "01919707581", "67625": "01710402678", "67907": "01880161767", "68062": "01714458158", "68163": "01892177313", "68217": NaN, "68312": "01625284648", "68351": "01580704407", "68726": "01764487761", "68776": "01603044837", "68793": "01714442802", "69194": "01960914009", "69267": "01788481916", "69611": "01611832009", "69787": "01738943933", "70030": "01605537924", "70134": "01770513403", "70177": "01887720531", "70201": "01756935084", "70226": "01980553781", "70320": "01815067528", "70512": "01711909174", "70549": "01759409285", "70654": "01715332944", "70842": "01896302040", "70875": "01711972191", "248": "01408733833", "652": "01866222384", "1931": "01643232570", "2356": "01964130354", "3483": "01717934936", "3670": "01917136243", "4530": "01766930214", "5131": "01988978404", "5136": "01836589152", "5575": "01726038801", "6091": "01641183764", "6517": "01712310565", "6655": "01914833585", "6801": "01949172427", "7370": "01962153015", "7530": "01712543002", "7891": "01934116481", "8047": "01934320301", "8108": "01727434686", "8343": "01747552798", "9809": "01799332300", "10291": "01918729718", "11699": "01736365514", "12146": "01715289189", "12278": "01985680354", "12397": "01915180710", "13381": "01715728290", "13569": "01993661260", "13728": "01992398214", "14031": "01918620005", "14400": "01919549414", "14583": "01629626256", "14674": "01716024505", "14812": "01954308958", "15149": "01850203227", "15152": "01892169497", "15593": "01710585323", "15858": "01992247788", "15944": "01918726877", "16071": "01744757787", "16208": "01745482548", "16273": "01739104576", "16641": "01739172342", "16844": "01912331445", "16977": "01945677032", "17603": "01811587181", "17860": "01609749911", "18676": "01918511034", "18947": "01717442135", "19229": "01851690764", "19324": "01996003139", "19814": "01948118794", "19910": "01714776714", "20084": "01866639221", "20179": "01748574047", "20243": "01301574242", "20727": "01926239706", "20824": "01928288607", "21114": "01941380181", "21201": "01964849456", "21714": "01782859208", "21871": "01857810998", "21968": "01985989533", "22974": "01824818791", "23928": "01823535857", "24140": "01623484787", "24161": "01942683686", "24262": "01771039082", "24358": "01945592798", "24828": "01758284681", "25083": "01943702889", "25510": "01903303689", "25675": "01715863746", "25696": "01905940410", "26166": "01716616885", "26292": "01772541783", "26509": "01924143175", "26622": "01745553544", "26653": "01818429158", "26696": "01829415413", "26733": "01728951633", "26817": "01762632968", "26914": "01770651204", "27005": "01969021019", "27078": "01764990422", "27319": "01728932880", "27337": "01738037538", "27415": "01631594642", "27883": "01940451900", "28024": "01737167243", "28091": "01724832498", "28103": "01747156747", "28346": "01876810398", "28571": "01727688297", "28608": "01712691476", "29007": "01831576277", "29027": "01740988969", "29187": "01740988969", "29279": "01760756055", "29372": "01956802494", "29487": "01729475921", "29544": "01764814173", "29667": "01879531109", "29947": "01715001077", "30094": "01852072457", "30225": "01705014085", "30398": "01751590240", "30644": "01799385095", "30711": "01740234175", "31215": "01830818797", "31314": "01776648932", "31371": "01713518725", "31518": "01913545704", "31541": "01787178887", "31618": "01734020666", "31629": "01719991724", "31985": "01743782185", "32082": "01913118099", "32283": "01728932880", "32367": "01743535621", "32457": "01749511152", "32689": "01721742246", "32978": "01913234511", "33260": "01704898149", "33301": "01919882029", "33987": "01916617297", "34303": "01723975795", "34346": "01774239496", "34414": "01725299330", "34418": "01979810946", "34533": "01748049777", "34644": "01918727873", "35757": "01771570317", "35781": "01708196921", "35816": "01737314236", "36179": "01865717278", "36661": "01876325500", "36759": "01787796260", "37024": "01869928970", "37256": "01729630380", "37463": "01670626837", "37600": "01758613758", "37738": "01915539149", "37755": "01818648573", "39007": "01941371244", "39108": "01776541329", "39195": "01777048791", "39313": "01621526114", "39460": "01984881984", "40762": "01619509552", "40792": "01919579595", "40892": "01734390097", "40993": "01912595569", "41020": "01734197773", "41084": "01935591174", "41112": "01936753651", "41137": "01729717016", "41142": "01892137100", "41172": "01729166248", "41385": "01679161941", "41399": "01917877457", "41412": "01718945694", "41869": "01833232058", "41953": "01747065584", "41955": "01745513778", "42107": "01709366714", "42146": "01828389909", "42259": "01918730662", "42353": "01745733983", "42355": "01820067767", "42496": "01681129012", "42987": "01794749840", "43301": "01873646417", "43382": "01711178718", "43576": "01942035765", "44177": "01943281221", "44239": "01303080620", "46855": "01403666902", "46890": "01713516238", "47199": "01772112734", "47247": "01725863167", "47333": "01929589073", "47335": "01884110194", "47373": "01752421439", "47461": "01727848643", "47498": "01726432089", "47587": "01755856727", "48768": "01751516727", "48770": "01743713827", "48812": "01812303061", "49007": "01717893490", "49197": "01759592756", "49264": "01938988795", "49287": "01713535299", "49330": "01709432438", "49396": "01326551342", "49401": "01308582447", "49665": "01994799305", "49897": "01760449339", "49903": "01861967576", "50141": "01611570726", "50186": "01956245033", "50245": "01736220445", "50346": "01871030499", "50509": "01859308085", "50518": "01739808787", "50529": "01785699394", "50634": "01953431212", "50761": "01620357879", "50914": "01784070640", "50927": "01783066892", "50954": "01757065906", "51104": "01777521158", "51129": "01768931284", "51187": "01924126816", "51243": "01740623697", "51285": "01304568187", "51367": "01827816184", "51399": "01330814551", "51403": "01843303553", "51472": "01763096561", "51573": "01314525135", "51698": "01743515652", "51836": "01918281018", "51899": "01707783733", "52277": "01767764999", "52512": "01929864555", "52603": "01912375960", "53695": "01703729790", "53829": "01990804492", "53846": "01704729088", "55035": "01980355785", "55046": "01997106375", "55113": "01403623613", "55182": "01817080902", "55249": "01842519423", "55344": "01674812388", "55712": "01768269056", "55800": "01987046374", "55836": "01914953471", "55853": "01727619250", "55879": "01727154514", "55882": "01745269558", "55931": "01738006408", "56018": "01628651331", "64723": "01626606389", "64901": "01917040161", "64922": "01735052882", "65182": "01988417600", "65194": "01338906718", "65255": "01736879895", "65330": "01763149083", "65334": "01797243564", "65396": "01897035707", "65427": "01996383865", "65466": "01823607785", "65606": "01716215235", "65633": "01932656616", "65714": "01983461650", "65774": "01726045234", "65849": "01791454104", "65852": "01731305394", "65994": "01731395954", "66017": "01952191200", "66067": "01616917752", "66260": "01959583035", "66348": "01312950775", "66392": "01672819952", "66403": "01962820251", "66532": "01912721250", "66731": "01943884834", "66767": "00160087853?", "66851": "01322470020", "66898": "01858903105", "66923": "01759319606", "66994": NaN, "67090": "01910122701", "67189": "01648755714", "67286": "01985704477", "67341": "01731720618", "67395": "01627966302", "67516": "01880430570", "67617": "01924499362", "67685": "01613825062", "67906": "01738321105", "67919": "01676414473", "67950": "01954910951", "68006": "01601402928", "68103": "01745862361", "68143": "01819951184", "68152": "01759190533", "68205": "01776402061", "68398": "01761037783", "68538": "01793568183", "68547": "01783415436", "68676": "01982558576", "68720": "01738260829", "68779": "01326929634", "68787": "01951686696", "68789": "01608347788", "68878": "01731693018", "68899": "01988854563", "68901": "01870497421", "68924": "01626728918", "68962": "01799652556", "69110": "01735764012", "69136": "01711872523", "69242": "01714880326", "69308": "01812195195", "69350": NaN, "69352": "01603469402", "69362": "01737116133", "69399": "01710368821", "69425": "01735584494", "69450": "01720942222", "69460": "01774595081", "69664": "01741663931", "69673": "01936335560", "69780": "01704491242", "69853": "01756473636", "69888": "01784895508", "69970": "01887011629", "70045": "01910211790", "70342": "01836208645", "70343": "01938392793", "70344": "01758569829", "70354": "01736375273", "70355": "01736375273", "70373": "01869646343", "70514": "01602658850", "70525": "01989662045", "70550": "01712648916", "70700": "01752135067", "70711": "01612120112", "70782": "01941166202", "70830": "01687961895", "70925": "01618127423", "70935": "01777016261", "70992": "01763132035", "71174": NaN, "180": "01729300404", "239": "01731740249", "398": "01729797837", "634": "01953574252", "777": "01739128042", "818": "01816151231", "833": "01771532307", "920": "01537117026", "1009": "01918304658", "1060": "01716037661", "1309": "01818105106", "1452": "01937878333", "1610": "01753105348", "1642": "01725745975", "1840": "01914549929", "1870": "01727196396", "1935": "01933236617", "1995": "01918197585", "2028": "01914379081", "2062": "01726331357", "2114": "01610294951", "2135": "01915642264", "2139": "01712255831", "2185": "01747516895", "2299": "01711941011", "2476": "01911877215", "2828": "01912437866", "2909": "01729175091", "2936": "01711027107", "2941": "01916934161", "3053": "01913496870", "3115": "01956291108", "3156": "01941825940", "3239": "01714295047", "3317": "01714714267", "3334": "01552359991", "3477": "01625997831", "3580": "01746942167", "3787": "01741691676", "3882": "01931507653", "4570": "01736221787", "4823": "01768119838", "4953": "01916189440", "4971": "01975287285", "5248": "01727256434", "5277": "01918019470", "5558": "01970945120", "5579": "01720438016", "5673": "01849480255", "5824": "01618958802", "5922": "01722791397", "6011": "01828225873", "6167": "01725758577", "6201": "01719309324", "6224": "01741710690", "6239": "01712034209", "6535": "01718646572", "6754": "01738500306", "7049": "01774719512", "7111": "01648158786", "7397": "01718804521", "7502": "01781292202", "7525": "01916395537", "7575": "01714885674", "7737": "01916085957", "7837": "01996725092", "8044": "01830943117", "8115": "01922792627", "8185": "01725200092", "8312": "01724566758", "8360": "0177189143", "8512": "01734572443", "8608": "01718562913", "8613": "01723529789", "8780": "01743369226", "8794": "01898846570", "9054": "01910689587", "9273": "01678159756", "9378": "01923903500", "9806": "01736120570", "9882": "01724868035", "9980": "01871368660", "10112": "01735312253", "10150": "01917000740", "10522": "01673054870", "10537": "01761727152", "10587": "01728367910", "10610": "01751863922", "10641": "01739808871", "10694": "01925005962", "10726": "01780117472", "10850": "01710491874", "10869": "01858988166", "10959": "01741827622", "11223": "01924696454", "11432": "01715734295", "11467": "01760833882", "11508": "01921086763", "11519": "01746946868", "11822": "01732332827", "11850": "01721175415", "11929": "01734474021", "11968": "01682423526", "12007": "01724692262", "12184": "01625140141", "12561": "01711909468", "12678": "01911019676", "13178": "01799765755", "13194": "01715536639", "13281": "01626826767", "13423": "01722805057", "13746": "01402337728", "13880": "01748939858", "13971": "01765281226", "14017": "01721341046", "14245": "01794545846", "14415": "01917836517", "14481": "01815842958", "14496": "01725208870", "14819": "01724989666", "14928": "01946318835", "14950": "01942780270", "15360": "01746406501", "15621": "01608899030", "15645": "01723451069", "15715": "01713562962", "16145": "01988360169", "16255": "01781561191", "16353": "01922327692", "16532": "01770440246", "16552": "01878976540", "16732": "01914049549", "17059": "01969154256", "17219": "01954512810", "17398": "01710562716", "17633": "01723572848", "17682": "01739848306", "17868": "01712537472", "17882": "01775799005", "18350": "01988277969", "18507": "01706060722", "18894": "01714960815", "19296": "01922471340", "19824": "01727594350", "20230": "01910829108", "20377": "01959373148", "20585": "01749100273", "20798": "01600178830", "20822": "01727571238", "21056": "01947780595", "21313": "01912912154", "21352": "01813332510", "21596": "01990660402", "22092": "01765687276", "22296": "01558986047", "22933": "01618920668", "22971": "01937016797", "23488": "01917650286", "23781": "01687499986", "23943": "01760629291", "24027": "01301754484", "24149": "01849491968", "24172": "01714787776", "24423": "01739679966", "24538": "01700620088", "24541": "01303866450", "24807": "01711057796", "25077": "01745101058", "25127": "01924987447", "25383": "01950136409", "25397": "01864051592", "25853": "01727825045", "26306": "01995660652", "26781": "01916380352", "26809": "01780047987", "26830": "01919561075", "26965": "01639191859", "27534": "01773258147", "28039": "01629694056", "28111": "01603185772", "28131": "01912331445", "28259": "01684610285", "28392": "01928573660", "28429": "01979582495", "28535": "01923055827", "28650": "01835458715", "28771": "01727766067", "29616": "01926840519", "29763": "01924626962", "29830": "01830966963", "30029": "01745174679", "30309": "01320414250", "30660": "01711446823", "30876": "01724603639", "30993": "01746144649", "31559": "01738123670", "31698": "01727690706", "31861": "01771018436", "32214": "01986589140", "32279": "01745276870", "32359": "01649121251", "32474": "01751782300", "32506": "01480536819", "32535": "01741081831", "32894": "01516076005", "32938": "01730191364", "33174": "01935877696", "33338": "01778461038", "33383": "01982359423", "33503": "01965837344", "33893": "01933444572", "33913": "01533612122", "34072": "01763604189", "34206": "01827779155", "34425": "01647845726", "34648": "01916757773", "34683": "01686854928", "35978": "01580448213", "36465": "01919762760", "36624": "01737787045", "36723": "01914275451", "37067": "01740767188", "37183": "01946992905", "37329": "01750715417", "37344": "01865152353", "38777": "01718062609", "38877": "01568162710", "39128": "01601878863", "39531": "01843227530", "40586": "01843227432", "40607": "01913598975", "40617": "01747021092", "40632": "01738211622", "40660": "01750525768", "40965": "01917828065", "40970": "01712465997", "40999": "01828385036", "41011": "01617279989", "41336": "01613963292", "41396": "01322137022", "41406": "01307902677", "41626": "01970688737", "41776": "01790729908", "41921": "01723661772", "41947": "01973948171", "42407": "01973998192", "42468": "01623115450", "42522": "01881005168", "42583": "01610255120", "42962": "01866856356", "43152": "01759822046", "43314": "01918587616", "44084": "01915861837", "44129": "01787250362", "44589": "01961578348", "46672": "01838131805", "46678": "01727370125", "46704": "01945312863", "46707": NaN, "46735": "01761820111", "46781": "01752370377", "46866": "01989969178", "46952": "01700526723", "47024": "01794201187", "47065": "01995993124", "47072": "01956215828", "47116": "01643886619", "47137": "01983317850", "47300": "01603826382", "47483": "01531888504", "47579": "01753899788", "47619": "01881031899", "48755": "01714507112", "48774": "01933228665", "48853": "01743134583", "49227": "01745125196", "49724": "01648022622", "49748": "01790150176", "49825": "01688837370", "49861": "01302567074", "49914": "01970882335", "49931": "01623552943", "50063": "01731775983", "50169": "01953251014", "50240": "01749476817", "50323": "01747401862", "50594": "01955068766", "50900": "01316007892", "51111": "01724974270", "51196": "01936563356", "51302": "01323852458", "51326": "01993949658", "51689": "01989737425", "51803": "01304030281", "51964": "01790815993", "52210": "01521314320", "52475": "01779609763", "53691": "01750323649", "53811": "01704633875", "53841": "01614197999", "55151": "01818767841", "55298": "01937829204", "55446": "01306581892", "55639": "01780306786", "55745": "01747987308", "65062": "01719317984", "65139": "01785704354", "65261": "01944979205", "65285": "01312816546", "65404": "01879101852", "65631": "01632526911", "65920": "01871772253", "65935": "01931318113", "65967": "01318700688", "66416": "01617855500", "66830": "01879479718", "67156": "01831295617", "67168": NaN, "67416": "01723385925", "67469": "01994080375", "67609": "01743632319", "67940": "01754378823", "68121": "01605572335", "68348": "01707320264", "68400": "01641744448", "68438": "01643589052", "68487": "01984664701", "68589": "01891913540", "68615": "01722394922", "68616": "01744505044", "68993": "01781880781", "69140": "01610907931", "69291": NaN, "69531": "01726647248", "69595": NaN, "69606": "01980886943", "69742": "01715616066", "69751": "01314478412", "69854": "01796421903", "70553": "01639771055", "800": "01937536246", "1179": "01729726013", "1449": "01738105283", "1938": "01933236617", "2092": "01917923537", "2233": "01725313111", "2250": "01721992881", "2856": "01711243213", "3020": "01817549042", "3439": "01870707226", "3612": "01716091132", "4578": "01712386652", "5267": "01729987270", "5391": "01811206090", "5403": "01716852320", "6058": "01911094927", "6240": "01813659725", "6792": "01919753916", "6848": "01788171176", "6923": "01816465107", "7041": "01914933492", "7215": "01991707750", "7354": "01924839275", "7605": "01627880830", "8076": "0300980524", "8160": "01723943736", "8188": "01739501452", "8210": "01936941843", "8687": "01775924224", "8764": "01714627896", "9746": "01919654315", "10083": "01720963081", "10324": "01921166154", "10390": "01612556654", "10455": "01959709344", "11608": "01553355025", "12096": "01911749914", "12167": "01824289308", "12221": "01601129883", "12340": "01316901615", "13507": "01775913843", "13692": "01987919564", "13981": "01746285702", "14250": "01722052238", "14824": "01714953994", "14919": "01910583537", "14925": "01671073370", "14929": "01732789364", "14962": "01761885139", "15110": "01924692184", "15163": "01775837776", "15269": "01787176021", "15608": "01618145182", "15762": "01835235417", "16097": "01881889175", "16276": "01750945962", "16415": "01716299734", "16820": "01756568368", "16921": "01765286288", "17117": "01911680959", "17175": "01783182941", "17424": "01765077433", "17569": "01794467235", "17785": "01608347788", "18012": "01772496222", "18646": "01892873982", "18872": "01834840207", "18922": "01515292310", "20373": "01957414542", "20938": "01722524756", "21057": "01745638269", "21080": "01676159458", "21171": "01922473376", "22093": "01767487862", "22094": "01759523464", "22398": "01312284871", "22489": "01816876053", "22499": "01924284143", "22799": "01714344521", "22835": NaN, "22961": "01734020446", "22969": "01912616872", "23079": "01778535338", "23543": "01837024028", "23895": "01922398415", "24255": "01767129512", "24631": "01726009387", "25101": "01571335680", "25195": "01922473256", "25572": "01308582785", "25817": "01793150758", "25843": "01909694762", "26115": "01642982404", "26394": "01710159332", "26685": "01726162223", "26709": "01733693682", "27251": "01876136552", "27539": "01610329947", "27609": "01914302823", "27621": "01884351359", "27802": "01956518445", "27872": "01719458167", "27886": "01821739870", "27930": "01718806722", "28021": "01729557565", "28101": "01714212022", "28235": "01954536355", "28397": NaN, "28738": "01920510110", "28740": "01630594984", "28780": "01948380426", "28815": "01715882328", "28894": "01722477352", "29038": "01883227212", "29062": "01705877598", "29315": "01869316933", "29462": "01621318940", "29669": "01886663605", "29824": "01768873408", "29857": "01810769845", "29948": "01949364342", "29959": "01942173116", "30107": "01723095688", "30487": "01746802763", "30488": "01782637893", "30612": "01672501233", "30781": "01642467986", "30830": "01743788812", "30859": "01718947153", "30888": "01677075437", "31114": "01794779158", "31469": "01913964674", "32006": "01749604261", "32116": "01886277013", "32129": "01760891778", "32381": "01723866795", "32480": "01982322495", "32517": "01719775853", "33054": "01926976014", "33092": "01721159609", "33166": "01730718715", "33547": "01840218964", "33577": "01830216717", "33606": "01783612992", "33628": "01723730231", "33702": "01912966255", "33758": "01723550090", "33921": "01736992556", "33971": "01820814084", "34048": "01571480380", "34125": "01885948736", "34292": "01826092206", "35723": "01883589722", "35736": "01763459384", "35747": "01759666299", "35793": "01918861440", "36048": "01407569237", "36170": "01642276008", "36564": "01873501071", "36620": "01725131253", "36832": "01763580283", "37080": "01932234720", "37190": "01781403643", "37307": "01602498948", "38921": "01746072536", "39046": "01625471816", "39175": "01938901096", "39190": "01929323469", "39217": "01871965409", "39434": "01768597306", "40564": "01882593273", "40587": "01957746630", "40949": "01885806466", "40958": "01921839212", "40960": "01718817604", "41118": "01704551562", "41145": "01725826228", "41152": "01775866969", "41522": "01612415837", "41675": "01770301045", "41853": "01837318525", "42003": "01987118729", "42029": "01749284633", "42151": "01611866525", "42347": "01738849181", "42390": "01745101058", "42492": "01904541155", "42567": "01790674790", "42578": "01999642281", "42604": "01725517593", "42778": "01914317441", "42873": "01783120168", "43244": "01612507431", "43292": "01771570796", "43325": "01945142655", "43711": "01603558126", "43968": "01723395880", "44485": "01947801014", "46789": "01675831951", "46881": "01982920230", "47059": "01737344811", "47158": "01728799103", "47231": "01736165692", "47245": "01304467315", "47375": "01759414884", "47456": "01765345971", "47644": "01602336071", "47705": "01754714252", "48714": "01938094951", "48864": "01721559483", "48867": "01765960294", "49041": "01620933588", "49166": "01749421648", "49196": "01921429931", "49641": "01759410764", "49977": "01608895585", "50132": "01712269793", "50171": "01972412684", "50203": "01333794570", "50280": "01813132109", "50428": "01785595714", "50463": "01728769850", "50682": "01938969256", "50731": "01764050846", "50919": "018163425596", "50952": "01918411766", "50978": "01920962532", "50999": "01831612373", "51244": "01843015933", "51261": "01621993466", "51284": "01759217722", "51363": "01326207647", "51497": "01603242325", "51542": "01771912774", "51659": "01603442923", "51668": "01838994273", "51684": "01329481288", "51716": "01866390251", "51726": "01758911256", "51728": "01957084999", "51810": "01929963279", "51813": "01906428628", "51827": "01781184787", "51945": "01983538633", "52044": "01923226230", "52074": "01988219356", "52325": "01312125262", "52421": "01329539300", "52615": "01840267322", "53699": "01884573069", "53712": "01326582042", "53728": "01876744533", "54934": "01945997081", "55129": "01733920966", "55178": "01590000119", "55299": "01614590847", "55406": "01757766173", "55420": "01838501567", "55515": "01571112221", "55523": "01918934283", "55642": "01581297907", "55762": "01625735404", "55796": "01790145773", "55851": "01685525759", "55943": "01763008390", "55951": "01985987300", "58512": "01866251145", "59527": "01918495799", "64806": "01764319980", "64954": "01722996856", "65039": "01939825058", "65199": "01765684471", "65315": "01842150752", "65363": "01942313910", "65370": "01631735628", "65400": "01823107152", "65613": "01789455525", "65659": "01774796209", "65693": "01781504565", "65753": "01721288995", "65778": "01798110858", "66046": "01642238167", "66054": "01778543510", "66083": "01733173303", "66179": "01882622136", "66271": "01771874002", "66314": "01777686479", "66417": "01682695838", "66475": "01778614386", "66553": "01709880885", "66750": "01922788644", "66876": "01743425754", "67210": "01609286165", "67238": "01870393381", "67387": "01920691969", "67388": "01791588444", "67526": "01309899680", "67610": NaN, "67675": "01720644571", "67750": "01743457338", "67759": "01521253468", "67926": "01939801569", "67947": "01812297419", "67977": "01999132790", "68144": "01310867341", "68171": "01791827746", "68218": "01306090711", "68353": "01767700224", "68457": "01724414992", "68614": "01823652720", "68649": "01876222593", "68715": "01337965658", "68733": "01613413237", "68836": "01314540064", "68851": "01957372881", "69052": "01991556704", "69055": "01518477972", "69133": "01783863338", "69210": "01887765200", "69327": "01988907973", "69438": NaN, "69524": "01672371516", "69585": "01991993461", "69627": "01704689536", "69714": "01867467551", "69789": "01705376637", "69919": "01876463976", "70131": "01620910855", "70221": "01974557689", "70257": "01630806063", "70406": "01728434011", "70463": "01824824147", "70526": "0173330780", "70600": "0183729190", "70660": "01984377499", "70745": "01710298958", "70769": "01886616804", "71143": "01908608754", "71176": "01711780565", "71384": "01890510070", "3312": "01623440003", "5129": "01743725592", "7166": "01326945498", "8105": "01911309489", "9061": "01910871166", "9122": "01952641095", "9163": "01996099582", "9923": "01825999643", "10140": "01782644850", "10563": "01998209841", "10571": "01638097422", "11567": "01929740379", "12088": "01829237486", "13057": "01648440895", "13587": "01952353418", "13823": "01967587371", "14007": "01724185835", "14992": "01727285606", "15842": "01883208719", "15943": "01882995444", "15989": "01715350823", "16364": "01940426931", "16445": "01916183366", "17178": "01912423025", "17552": "01913101083", "17825": "01918574013", "19617": "01793186564", "19717": "01788839142", "20141": "01973259393", "21043": "01648820465", "21175": "01911924695", "21359": "01709847353", "21680": "01715728290", "22890": "01938930485", "23004": "01935678643", "23368": "01929300758", "24560": "01912515551", "25022": "01896091852", "25380": "01600208844", "26649": "01775697125", "26702": "01921279303", "26742": "01915924705", "27552": "01916757773", "27875": "01945132589", "28279": "01836018984", "28356": "01721836574", "28472": "01860823627", "28856": "01707601816", "28921": "01849178222", "29155": "01876081837", "29596": "01872612036", "29839": "01825249486", "29864": "01624536365", "30204": "01945566620", "30260": "01778466243", "30737": "01746404074", "31090": "01703683619", "31147": "01810551400", "31360": "01928462311", "31577": "01970839172", "31627": "01774218302", "31750": "01714595858", "31856": "01723833803", "31859": "01601203202", "31915": "01737748176", "32240": "01401369056", "32597": "01730169954", "33194": "01927665490", "33473": "01821155159", "33742": "01620125909", "33859": "01946628392", "33961": "01327488700", "34241": "01766592866", "34305": "01750533906", "35885": "01926461568", "36079": "01947224625", "36718": "01884020577", "37270": "01729556730", "37335": "01779933410", "38813": "01920149297", "38989": "01772832976", "38992": "01604019018", "39071": "01840046380", "39127": "01791921540", "40748": "01893463270", "40774": "01995367547", "40800": "01835914757", "41195": "01725314392", "41521": "01310500987", "41617": "01960027841", "41701": "01968957576", "41807": "01779978283", "41815": "01813011442", "42085": "01723132315", "42247": "01887873940", "42249": "01751408989", "42281": "01611591927", "42292": "01727888258", "42707": "01718585167", "42921": "01648579681", "43080": "01970411833", "43333": "01906235784", "43410": "01712358460", "43492": "01923248233", "43939": "01700517066", "44056": "01746469066", "44240": "01610887498", "44497": "01728927889", "46779": "01714221058", "46786": "01931204791", "46872": "01775458432", "46927": "01725216981", "46984": "01404653441", "47114": "01745894700", "47286": "01617426718", "47294": "01710322628", "47505": "01927121224", "47553": "01648494199", "48936": "01739377825", "49044": "01725782405", "49107": "01626463599", "49199": "01954386764", "49203": "01746999235", "49559": "01921340043", "49883": "01313612039", "49916": "01707091119", "50026": "01912523736", "50028": "01897749701", "50034": "01712483378", "50045": "01712483378", "50096": "01749855677", "50137": "01910338502", "50242": "01793012327", "50385": "01771942549", "50389": "01400942549", "50398": "01739384349", "50533": "01778659162", "50771": "01806171897", "50815": "01890658270", "50833": "01755283566", "50945": "01623992731", "51077": "0160984448", "51086": "01401701742", "51211": "01894863304", "51627": "01914448701", "51734": "01892494598", "52182": "01312198450", "52328": "01740463410", "52422": "01811312222", "52500": "01620513617", "52567": "01902742743", "52644": "01736348490", "53764": "01642030414", "53807": "01964673677", "54961": "01770112143", "55355": "01569141637", "55444": "01971261983", "55673": "01772751596", "55722": "01738194918", "55775": "01795133643", "55806": "01715224438", "55907": "01617858020", "56076": "01604101302", "56128": "01889975596", "56146": "01721317878", "56156": "01317271091", "58365": "01521700443", "64988": "01780403485", "64991": "01827076598", "65184": "01819529865", "65251": "01783721044", "65387": "01875786065", "65397": "01688111090", "65465": "01719851370", "65490": "01868253593", "65519": "01978097912", "65588": "01889309288", "65596": "01739057360", "65644": "01729639069", "65651": "01677465486", "65732": "01716906871", "65740": "01857268504", "65829": "01996433310", "65882": "01931301926", "65925": "01984733325", "65992": "01400246313", "66110": "01788195315", "66203": "01949222541", "66321": "01966723373", "66501": "01920520182", "66656": "01812633353", "66716": "01610711705", "66717": "01842944013", "66735": "01611804861", "66799": "01706347989", "67301": "01626341691", "67320": "01735141355", "67324": "016425450991", "67369": "01300255580", "67404": "01623581336", "67507": "01764264663", "67511": "01799217910", "67530": "01321093123", "67624": "01791105530", "67927": "01925813279", "68045": "01799798809", "68170": "01332336051", "68182": "01703802832", "68309": "01310897447", "68341": "01921731541", "68347": "01345189600", "68422": "01703277034", "68442": "01863404139", "68450": "01611958664", "68492": "01644470584", "68502": "01833567510", "68584": "01746705457", "68593": "0174449313", "68714": "01798560015", "68925": "01619625918", "69028": "01922555900", "69048": "01716424836", "69128": "01611272523", "69294": "01827267302", "69405": "01951606898", "69505": "01749899264", "69686": "01978774850", "69779": "01746615067", "69849": "01933724977", "70059": "01921182743", "70233": "01327828161", "70278": "01830163371", "70309": "01648915150", "70335": "01834631368", "70359": "01896478792", "70491": "01609756429", "70535": "01716432736", "70566": "01719783534", "70588": "01752525227", "70601": "01604356010", "70870": "01879960040"};
+
+const reverseBook = {};
+for (const [code, phone] of Object.entries(phoneBook)) reverseBook[phone] = code;
+
+const PRESETS = [
+  "কল ধরেনি","ওমরা বা হজে গিয়েছে","পরে কল করবেন",
+  "বিদেশে আছেন","অসুস্থ","আগ্রহী নন",
+  "পরিশোধ করবেন","পরিশোধ হয়েছে","সংযোগ পাওয়া যাচ্ছে না","ভুল নাম্বার"
+];
+
+let currentNumber='', currentCode='';
+let pendingCallEntryId=null, pendingCallNumber='';
+let callLog=[], totalMinutes=0, editingEntryId=null;
+let callStartedAt=null;
+
+
+/* ===== IN-APP BROWSER DETECTION ===== */
+function detectInAppBrowser() {
+  var ua = navigator.userAgent || '';
+  // WhatsApp, Telegram, Facebook, Instagram in-app browsers
+  var isInApp = /FBAN|FBAV|Instagram|Twitter|Line|MicroMessenger|WhatsApp|Telegram/i.test(ua);
+  // Also detect iOS in-app (not Safari)
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  var isIOSInApp = isIOS && !isSafari && !(/CriOS|FxiOS/i.test(ua));
+  
+  if (isInApp || isIOSInApp) {
+    var banner = document.getElementById('safariBanner');
+    banner.style.display = 'block';
+    // Set the current page URL for the open-in-safari button
+    var btn = document.getElementById('openSafariBtn');
+    btn.href = window.location.href;
+    // Override makeCall to show warning instead
+    window._inAppBrowser = true;
+  }
+}
+
+/* ===== STORAGE (iOS Safari private mode safe) ===== */
+function saveData() {
+  try {
+    localStorage.setItem('huzaifa_log', JSON.stringify(callLog));
+    localStorage.setItem('huzaifa_minutes', String(totalMinutes));
+  } catch(e) {
+    // Safari private mode fallback — data lives in memory only this session
+  }
+}
+function loadData() {
+  try {
+    const log = localStorage.getItem('huzaifa_log');
+    if (log) callLog = JSON.parse(log);
+    const mins = localStorage.getItem('huzaifa_minutes');
+    if (mins) totalMinutes = parseFloat(mins)||0;
+  } catch(e) {}
+}
+
+/* ===== INIT ===== */
+function init() {
+  detectInAppBrowser();
+  loadData(); renderLog(); updateStats();
+  buildPresets('commentPresets', 'commentBox');
+  buildPresets('editPresetRow', 'editCommentBox');
+  buildCommentFilterDropdown();
+
+  // Keyboard enter
+  ['codeInput','manualInput','reverseInput'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.keyCode===13){
+        e.preventDefault();
+        if(id==='codeInput') searchByCode();
+        else if(id==='manualInput') callManual();
+        else if(id==='reverseInput') reverseSearch();
+      }
+    });
+  });
+  document.getElementById('searchLogInput').addEventListener('input', searchLog);
+
+  // iOS: use pagehide + pageshow for returning from call screen
+  // visibilitychange works on Android; pageshow works better on iOS
+  window.addEventListener('pageshow', function(e){
+    setTimeout(function(){
+      var ci = document.getElementById('codeInput');
+      ci.focus(); ci.setSelectionRange(0, ci.value.length);
+    }, 500);
+  });
+  // Also handle visibilitychange for Android
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){
+      setTimeout(function(){
+        var ci = document.getElementById('codeInput');
+        ci.focus(); ci.setSelectionRange(0, ci.value.length);
+      }, 400);
+    }
+  });
+
+  setTimeout(function(){ document.getElementById('codeInput').focus(); }, 600);
+}
+
+function buildPresets(containerId, targetId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = PRESETS.map(function(p){
+    return '<button class="preset-btn" onclick="appendToBox(\''+targetId+'\',\''+p.replace(/'/g,"\'")+'\')">'+p+'</button>';
+  }).join('');
+}
+function appendToBox(targetId, text) {
+  var box = document.getElementById(targetId);
+  box.value = box.value ? box.value + '، ' + text : text;
+  box.focus();
+}
+
+function buildCommentFilterDropdown() {
+  var sel = document.getElementById('commentFilterSelect');
+  PRESETS.forEach(function(p){
+    var opt = document.createElement('option');
+    opt.value = p; opt.textContent = p;
+    sel.appendChild(opt);
+  });
+}
+function onCommentFilterSelect() {
+  var val = document.getElementById('commentFilterSelect').value;
+  if(val) document.getElementById('commentFilterText').value = val;
+  searchLog();
+}
+
+/* ===== NORMALIZE ===== */
+function normalizeNum(s) { return (s||'').replace(/[\s\-\(\)\.]/g,''); }
+
+/* ===== CODE SEARCH ===== */
+function searchByCode() {
+  var code = document.getElementById('codeInput').value.trim();
+  var errEl = document.getElementById('codeErrMsg');
+  errEl.style.display = 'none';
+  if(!code){
+    errEl.textContent='⚠️ কোডটি সঠিকভাবে লিখুন।';
+    errEl.style.display='block'; return;
+  }
+  var phone = phoneBook[code];
+  if(!phone){
+    errEl.textContent = /^\d+$/.test(code)
+      ? '❌ এই কোডে কোনো মোবাইল নম্বর নেই। হাতে লিখুন অথবা কোডটি সঠিকভাবে লিখুন।'
+      : '⚠️ কোডটি সঠিকভাবে লিখুন (শুধু সংখ্যা)।';
+    errEl.style.display='block';
+    document.getElementById('resultBox').classList.remove('show');
+    return;
+  }
+  currentNumber=phone; currentCode=code;
+  document.getElementById('manualInput').value='';
+  document.getElementById('resultNumber').textContent = formatNumber(phone);
+  document.getElementById('resultBox').classList.add('show');
+  renderPrevComments(phone);
+}
+
+/* ===== REVERSE SEARCH ===== */
+function reverseSearch() {
+  var raw = document.getElementById('reverseInput').value;
+  var num = normalizeNum(raw).replace(/\D/g,'');
+  if(!num) return;
+  if(!num.startsWith('0')) num='0'+num;
+  var resEl = document.getElementById('reverseResult');
+  var code = reverseBook[num];
+  if(code){
+    resEl.innerHTML = '✅ কোড: <b style="font-size:18px;color:var(--green);">'+code+'</b> → '+formatNumber(num)
+      +'<br><button class="btn-sm" style="margin-top:8px;font-size:13px;" onclick="fillCodeFromReverse(''+code+'',''+num+'')">এই কোড দিয়ে সার্চ করুন</button>';
+    resEl.classList.add('show');
+  } else {
+    resEl.innerHTML='❌ এই নম্বরে কোনো কোড পাওয়া যায়নি।';
+    resEl.classList.add('show');
+  }
+}
+function fillCodeFromReverse(code, num) {
+  document.getElementById('codeInput').value=code;
+  currentNumber=num; currentCode=code;
+  document.getElementById('resultNumber').textContent=formatNumber(num);
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('codeErrMsg').style.display='none';
+  renderPrevComments(num);
+  document.getElementById('reverseResult').classList.remove('show');
+  document.getElementById('reverseInput').value='';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===== PREV COMMENTS ===== */
+function renderPrevComments(phone) {
+  var block = document.getElementById('prevCommentBlock');
+  var entries = callLog.filter(function(l){ return l.number===phone; });
+  if(!entries.length){ block.innerHTML=''; block.classList.remove('show'); return; }
+  var html='<div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px;">📝 আগের কল ও মন্তব্য:</div>';
+  entries.slice(-5).reverse().forEach(function(e){
+    html+='<div class="prev-entry">'
+      +'<div class="prev-entry-meta">📅 '+e.date+' ⏰ '+e.time+(e.code?' | কোড: '+e.code:'')+'</div>'
+      +'<div class="prev-entry-cmnt">'+(e.comment||'<span style="color:#aaa;">মন্তব্য নেই</span>')+'</div>'
+      +'<div class="entry-edit-del">'
+      +'<button class="btn-tiny btn-tiny-edit" onclick="openEditModal('+e.id+')">✏️ এডিট</button>'
+      +'<button class="btn-tiny btn-tiny-del" onclick="deleteEntry('+e.id+')">🗑 ডিলিট</button>'
+      +'</div></div>';
+  });
+  block.innerHTML=html; block.classList.add('show');
+}
+
+/* ===== FORMAT ===== */
+function formatNumber(num) {
+  var s=num.replace(/\D/g,'');
+  if(s.length===11) return s.slice(0,5)+' '+s.slice(5,7)+' '+s.slice(7,9)+' '+s.slice(9,11);
+  return num;
+}
+
+/* ===== CALL ===== */
+function callCurrentNumber() {
+  if(!currentNumber){ showToast('আগে সার্চ করুন!'); return; }
+  makeCall(currentNumber, currentCode);
+}
+function callManual() {
+  var raw = document.getElementById('manualInput').value.trim();
+  var manual = normalizeNum(raw).replace(/\D/g,'');
+  if(!manual && currentNumber){ makeCall(currentNumber, currentCode); return; }
+  if(!manual){ showToast('নাম্বার লিখুন!'); return; }
+  if(!manual.startsWith('0')) manual='0'+manual;
+  makeCall(manual, reverseBook[manual]||'');
+}
+function makeCall(num, code) {
+  if (window._inAppBrowser) {
+    showToast('⚠️ Safari-তে খুলুন, তারপর কল করুন!');
+    document.getElementById('safariBanner').style.display = 'block';
+    document.getElementById('safariBanner').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  var now = new Date();
+  var entry = {
+    id: Date.now(), number: num, code: code||'',
+    date: now.toLocaleDateString('en-GB'),
+    time: now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
+    comment: '', timestamp: now.getTime()
+  };
+  callLog.push(entry);
+  pendingCallNumber=num; pendingCallEntryId=entry.id;
+  saveData(); updateStats(); renderLog();
+
+  document.getElementById('commentArea').classList.add('show');
+  document.getElementById('callTimeLabel').textContent=entry.date+' '+entry.time;
+  document.getElementById('commentBox').value='';
+
+  showToast('📞 কল শুরু হচ্ছে...');
+
+  // iOS Safari: use a short delay so toast shows before navigating
+  setTimeout(function(){
+    // Use anchor click for better iOS compatibility than location.href
+    var a = document.createElement('a');
+    a.href = 'tel:' + num;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }, 350);
+}
+
+function saveComment() {
+  var cmnt = document.getElementById('commentBox').value.trim();
+  if(pendingCallEntryId!==null){
+    var idx = callLog.findIndex(function(e){ return e.id===pendingCallEntryId; });
+    if(idx!==-1) callLog[idx].comment=cmnt;
+    saveData(); renderLog();
+    if(currentNumber===pendingCallNumber) renderPrevComments(currentNumber);
+  }
+  document.getElementById('commentArea').classList.remove('show');
+  pendingCallEntryId=null;
+  if(cmnt) showToast('✅ মন্তব্য সেভ হয়েছে!');
+}
+function skipComment() {
+  document.getElementById('commentArea').classList.remove('show');
+  pendingCallEntryId=null;
+}
+
+/* ===== EDIT ===== */
+function openEditModal(id) {
+  editingEntryId=id;
+  var entry=callLog.find(function(e){ return e.id===id; });
+  if(!entry) return;
+  document.getElementById('editCommentBox').value=entry.comment||'';
+  document.getElementById('editModal').classList.add('show');
+}
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('show');
+  editingEntryId=null;
+}
+function saveEditComment() {
+  if(editingEntryId===null) return;
+  var idx=callLog.findIndex(function(e){ return e.id===editingEntryId; });
+  if(idx!==-1){
+    callLog[idx].comment=document.getElementById('editCommentBox').value.trim();
+    saveData(); renderLog();
+    if(currentNumber) renderPrevComments(currentNumber);
+    showToast('✅ মন্তব্য আপডেট হয়েছে!');
+  }
+  closeEditModal();
+}
+function deleteEntry(id) {
+  if(!confirm('এই কল এন্ট্রিটি মুছবেন?')) return;
+  callLog=callLog.filter(function(e){ return e.id!==id; });
+  saveData(); renderLog(); updateStats();
+  if(currentNumber) renderPrevComments(currentNumber);
+  showToast('🗑 মুছে গেছে!');
+}
+
+/* ===== LOG CLICK → SEARCH ===== */
+function loadToSearch(num, code) {
+  document.getElementById('codeInput').value=code||'';
+  currentCode=code||''; currentNumber=num;
+  document.getElementById('resultNumber').textContent=formatNumber(num);
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('codeErrMsg').style.display='none';
+  renderPrevComments(num);
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(function(){ document.getElementById('codeInput').focus(); },400);
+}
+
+/* ===== DURATION ===== */
+function addDuration() {
+  var val=parseFloat(document.getElementById('durationInput').value);
+  if(!val||val<=0){ showToast('সময় লিখুন!'); return; }
+  totalMinutes+=val;
+  document.getElementById('durationInput').value='';
+  saveData(); updateStats();
+  showToast('✅ '+val+' মিনিট যোগ হয়েছে');
+}
+
+/* ===== STATS ===== */
+function updateStats() {
+  var today=new Date().toLocaleDateString('en-GB');
+  document.getElementById('todayCount').textContent=callLog.filter(function(l){ return l.date===today; }).length;
+  document.getElementById('totalCount').textContent=callLog.length;
+  document.getElementById('totalMinutes').textContent=totalMinutes.toFixed(0);
+}
+
+/* ===== RENDER LOG ===== */
+function searchLog() {
+  var numQ=normalizeNum(document.getElementById('searchLogInput').value.trim());
+  var codeQ=document.getElementById('searchLogInput').value.trim().replace(/[\s\-]/g,'');
+  var cmntQ=(document.getElementById('commentFilterText').value||'').trim().toLowerCase();
+  renderLog(numQ,codeQ,cmntQ);
+}
+function clearLogSearch() {
+  document.getElementById('searchLogInput').value='';
+  document.getElementById('commentFilterText').value='';
+  document.getElementById('commentFilterSelect').value='';
+  renderLog();
+}
+function renderLog(numQ,codeQ,cmntQ) {
+  var listEl=document.getElementById('logList');
+  var logs=[].concat(callLog).reverse();
+  if(numQ||codeQ||cmntQ){
+    logs=logs.filter(function(l){
+      var numMatch=numQ?normalizeNum(l.number).includes(numQ):true;
+      var codeMatch=codeQ?(l.code||'').toString().includes(codeQ):true;
+      var cmntMatch=cmntQ?(l.comment||'').toLowerCase().includes(cmntQ):true;
+      if(numQ||codeQ) return (numMatch||codeMatch)&&cmntMatch;
+      return cmntMatch;
+    });
+  }
+  if(!logs.length){ listEl.innerHTML='<div class="no-data">কোনো কল পাওয়া যায়নি</div>'; return; }
+  listEl.innerHTML=logs.map(function(l){
+    return '<div class="log-item">'
+      +'<div class="log-item-top">'
+      +'<div style="flex:1;">'
+      +'<div class="log-num" onclick="loadToSearch(''+l.number+'','+(l.code||'')+'')">'+formatNumber(l.number)+'</div>'
+      +(l.code?'<div class="log-code">কোড: '+l.code+'</div>':'')
+      +'<div class="log-meta">📅 '+l.date+' &nbsp; ⏰ '+l.time+'</div>'
+      +(l.comment?'<div class="log-cmnt">💬 '+l.comment+'</div>':'')
+      +'</div>'
+      +'<div class="log-entry-btns">'
+      +'<button class="btn-tiny btn-tiny-edit" onclick="openEditModal('+l.id+')">✏️</button>'
+      +'<button class="btn-tiny btn-tiny-del" onclick="deleteEntry('+l.id+')">🗑</button>'
+      +'</div></div></div>';
+  }).join('');
+}
+
+/* ===== DELETE MODAL ===== */
+function showDeleteModal(){ document.getElementById('deleteModal').classList.add('show'); }
+function closeDeleteModal(){ document.getElementById('deleteModal').classList.remove('show'); }
+function confirmDelete(){
+  var delN=document.getElementById('delNumbers').checked;
+  var delC=document.getElementById('delComments').checked;
+  var delS=document.getElementById('delStats').checked;
+  if(!delN&&!delC&&!delS){ showToast('কমপক্ষে একটি বেছে নিন!'); return; }
+  if(delN) callLog=[];
+  else if(delC) callLog=callLog.map(function(l){ return Object.assign({},l,{comment:''}); });
+  if(delS) totalMinutes=0;
+  saveData(); renderLog(); updateStats();
+  closeDeleteModal(); showToast('✅ ডেটা মুছে গেছে!');
+}
+
+/* ===== TOAST ===== */
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); },2500);
+}
+
+init();
+</script>
+</body>
+</html>
